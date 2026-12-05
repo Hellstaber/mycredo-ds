@@ -1,6 +1,6 @@
 # MyCredo Design System site
 
-Documentation site for the MyCredo mobile banking design system (Credo Bank). Next.js 16 App Router, React 19, TypeScript (strict), static export to GitHub Pages.
+Documentation site for the MyCredo mobile banking design system (Credo Bank). Next.js 16 App Router, React 19, TypeScript (strict), static export, run locally only (not published).
 
 ## Talking to the owner
 
@@ -15,7 +15,7 @@ npm run build   # static export to out/; must pass before any commit
 npx tsc --noEmit
 ```
 
-Every push to `main` deploys to https://hellstaber.github.io/mycredo-ds/ through `.github/workflows/deploy.yml`.
+The site is local only: there is no deploy workflow and no GitHub Pages. Do not add one unless the owner asks.
 
 ## Structure
 
@@ -30,7 +30,7 @@ Every push to `main` deploys to https://hellstaber.github.io/mycredo-ds/ through
 - No HTML strings in data. Component text in `data.json` is light markdown (`` `code` ``, `**bold**`) rendered by `components/Md.tsx`. Never use `dangerouslySetInnerHTML`.
 - Colours, spacing, radius, shadows and gradients come from tokens as CSS variables (`var(--secondary-500)`, `var(--space-16)`). No raw hex in components; site chrome uses the variables in `app/globals.css`.
 - Every page must work in light and dark. Check both before finishing.
-- Links: use `next/link` with trailing slashes (`/components/button/`); the site runs under a base path on Pages.
+- Links: use `next/link` with trailing slashes (`/components/button/`).
 
 ## Design rules (Apple HIG, applied to MyCredo)
 

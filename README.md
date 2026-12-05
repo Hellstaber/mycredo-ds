@@ -2,7 +2,7 @@
 
 Documentation site for the MyCredo mobile banking design system, built with **Next.js and TypeScript**: foundations, 58 components with live previews in light and dark, and a review against Apple's Human Interface Guidelines.
 
-**Live:** https://hellstaber.github.io/mycredo-ds/
+The site runs only on your own computer; it is not published online.
 
 ## Run locally
 
@@ -15,9 +15,12 @@ npm install
 npm run dev      # open http://localhost:3000
 ```
 
-`npm run build` makes the static site in `out/`.
+To build the static site and preview it:
 
-Every push to `main` builds the site and deploys it to GitHub Pages (`.github/workflows/deploy.yml`).
+```bash
+npm run build    # writes the site to out/
+npm start        # serves out/ locally
+```
 
 ## Structure
 
