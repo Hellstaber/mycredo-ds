@@ -1,0 +1,7 @@
+# Generated from the MyCredo Figma library by the build script; keep them out of GitHub's language stats.
+lib/mycredo.js linguist-generated=true
+lib/demos.js linguist-generated=true
+lib/mycredo.types.d.ts linguist-generated=true
+lib/data.json linguist-generated=true
+app/mycredo.css linguist-generated=true
+app/tokens.css linguist-generated=true
