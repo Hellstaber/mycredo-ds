@@ -4,7 +4,6 @@ Documentation site for the MyCredo mobile banking design system (Credo Bank). Ne
 
 ## Talking to the owner
 
-- Reply in **Georgian**. The site's own content stays in **English**, except Georgian UI examples.
 - Keep answers short. Say what changed, not how.
 
 ## Commands
