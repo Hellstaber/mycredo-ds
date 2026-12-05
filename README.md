@@ -1,21 +1,32 @@
 # MyCredo Design System
 
-Documentation site for the MyCredo mobile banking design system: foundations, 58 components with live previews in light and dark, and a review against Apple's Human Interface Guidelines.
+Documentation site for the MyCredo mobile banking design system, built with **Next.js**: foundations, 58 components with live previews in light and dark, and a review against Apple's Human Interface Guidelines.
 
-## Open it
+**Live:** https://hellstaber.github.io/mycredo-ds/
 
-`index.html` is a single self-contained page. Open it in a browser, or publish it with GitHub Pages:
-**Settings → Pages → Deploy from a branch → `main` / root**.
+## Run locally
 
-## What's inside
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static export to out/
+```
 
-- **Foundations:** typography, colors (ramps, surface roles, primitives), spacing, radius and elevation, gradients, icons
-- **Accessibility:** contrast for every text token in both themes, touch targets and text sizes checked against the HIG
-- **Writing:** MyCredo's voice and tone, with Georgian do / don't examples
-- **Components:** grouped by Actions, Inputs, Selection, Feedback, Navigation, Lists & data and Banking blocks. Each page has a live preview (390 / full width, light / dark), guidelines, props, code and an iOS reference.
+Every push to `main` builds the site and deploys it to GitHub Pages (`.github/workflows/deploy.yml`).
+
+## Structure
+
+| Path | What's there |
+| --- | --- |
+| `app/` | One route per page: overview, foundations, accessibility, writing, changelog, `components/[slug]` |
+| `components/` | Site UI: shell and sidebar, component page, colour and type views |
+| `lib/mycredo.js` | The MyCredo React components (generated from the Figma library) |
+| `lib/demos.js` | Live preview for each component |
+| `lib/data.json` | Tokens, text styles and component docs |
+| `app/tokens.css` | Colour, spacing, radius, shadow and gradient tokens as CSS variables, light and dark |
 
 ## Tour
 
-A one-minute walkthrough is in [`media/mycredo-ds-tour.mp4`](media/mycredo-ds-tour.mp4).
+A one-minute walkthrough: [`public/media/mycredo-ds-tour.mp4`](public/media/mycredo-ds-tour.mp4).
 
 Source of truth: the MyCredo Design System Figma library.
