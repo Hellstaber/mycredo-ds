@@ -1,5 +1,6 @@
+import type { Metadata } from 'next';
 import { D } from '@/lib/site';
-export const metadata = { title: 'Radius & elevation' };
+export const metadata: Metadata = { title: 'Radius & elevation' };
 
 export default function Radius() {
   return (

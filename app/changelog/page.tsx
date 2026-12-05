@@ -1,7 +1,8 @@
+import type { Metadata } from 'next';
 import { D } from '@/lib/site';
-export const metadata = { title: 'Changelog' };
+export const metadata: Metadata = { title: 'Changelog' };
 
-const LOG = [
+const LOG: [date: string, title: string, items: string[]][] = [
   ['6 Dec 2026', 'Next.js site', ['The documentation moves to Next.js: one page per section, static export on GitHub Pages.']],
   ['6 Dec 2026', 'Apple HIG review', ['Accessibility and Writing pages; an iOS reference on component pages; text-safe ramp steps and sub-11pt text flagged.']],
   ['6 Dec 2026', 'Documentation site', ['Foundations, component pages with live previews in both themes, guidelines, props and code.']],

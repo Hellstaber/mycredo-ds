@@ -1,11 +1,12 @@
-import { D, tok, surf, ratio, verdict, HIGU } from '@/lib/site';
+import type { Metadata } from 'next';
+import { D, tok, surf, ratio, verdict, HIGU, type Theme, type Verdict } from '@/lib/site';
 import Pill, { Rules } from '@/components/Pill';
-export const metadata = { title: 'Accessibility' };
+export const metadata: Metadata = { title: 'Accessibility' };
 
-const PAIRS = [['gray-900', 'Primary text'], ['gray-700', 'Secondary text'], ['gray-600', 'Tertiary text'], ['gray-500', 'Helper text'], ['gray-400', 'Placeholder'], ['secondary-500', 'Links, selection'], ['primary-500', 'Brand orange text'], ['negative-500', 'Error text'], ['positive-500', 'Income, success text'], ['notice-500', 'Warning text'], ['informative-500', 'Info text']];
-const TARGETS = [['Button large / medium', '56 / 48px', 'pass', 'Meets 44pt'], ['Button small', '40px', 'warn', 'Extend hit area to 44pt'], ['Icon button', '48 / 40px', 'warn', '40px variant needs 44pt hit area'], ['Checkbox, radio', '20px', 'warn', 'Make the whole row tappable'], ['Switch', '44×24', 'pass', 'Row gives 44pt height'], ['List row', '53px', 'pass', 'Meets 44pt'], ['Search field', '48px', 'pass', 'Meets 44pt'], ['OTP cell', '64×64', 'pass', 'Meets 44pt'], ['Dropdown row', '32px', 'fail', 'Raise to 44pt'], ['Tab bar item', '20px icon + 10px label', 'warn', 'Item is tall enough; label is too small']];
+const PAIRS: [token: string, use: string][] = [['gray-900', 'Primary text'], ['gray-700', 'Secondary text'], ['gray-600', 'Tertiary text'], ['gray-500', 'Helper text'], ['gray-400', 'Placeholder'], ['secondary-500', 'Links, selection'], ['primary-500', 'Brand orange text'], ['negative-500', 'Error text'], ['positive-500', 'Income, success text'], ['notice-500', 'Warning text'], ['informative-500', 'Info text']];
+const TARGETS: [control: string, size: string, status: Verdict, note: string][] = [['Button large / medium', '56 / 48px', 'pass', 'Meets 44pt'], ['Button small', '40px', 'warn', 'Extend hit area to 44pt'], ['Icon button', '48 / 40px', 'warn', '40px variant needs 44pt hit area'], ['Checkbox, radio', '20px', 'warn', 'Make the whole row tappable'], ['Switch', '44×24', 'pass', 'Row gives 44pt height'], ['List row', '53px', 'pass', 'Meets 44pt'], ['Search field', '48px', 'pass', 'Meets 44pt'], ['OTP cell', '64×64', 'pass', 'Meets 44pt'], ['Dropdown row', '32px', 'fail', 'Raise to 44pt'], ['Tab bar item', '20px icon + 10px label', 'warn', 'Item is tall enough; label is too small']];
 
-function Ratio({ n, t }) { const r = ratio(tok(n, t), surf(t)); const [k, l] = verdict(r); return <><b className="mono">{r.toFixed(2)}</b> <Pill k={k}>{l}</Pill></>; }
+function Ratio({ n, t }: { n: string; t: Theme }) { const r = ratio(tok(n, t), surf(t)); const [k, l] = verdict(r); return <><b className="mono">{r.toFixed(2)}</b> <Pill k={k}>{l}</Pill></>; }
 
 export default function Accessibility() {
   const small = D.type.filter((t) => parseInt(t.fontSize) < 11);

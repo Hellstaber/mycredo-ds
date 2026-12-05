@@ -1,5 +1,6 @@
+import type { Metadata } from 'next';
 import { D } from '@/lib/site';
-export const metadata = { title: 'Gradients' };
+export const metadata: Metadata = { title: 'Gradients' };
 
 export default function Gradients() {
   return (

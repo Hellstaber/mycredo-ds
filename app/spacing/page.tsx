@@ -1,5 +1,6 @@
+import type { Metadata } from 'next';
 import { D } from '@/lib/site';
-export const metadata = { title: 'Spacing' };
+export const metadata: Metadata = { title: 'Spacing' };
 
 export default function Spacing() {
   return (

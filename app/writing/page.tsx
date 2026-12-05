@@ -1,6 +1,7 @@
+import type { Metadata } from 'next';
 import { HIGU } from '@/lib/site';
 import { Rules } from '@/components/Pill';
-export const metadata = { title: 'Writing' };
+export const metadata: Metadata = { title: 'Writing' };
 
 const X = [
   ['Buttons start with a verb', 'გადარიცხვა', 'კარგი, მოდი!', 'Say what happens. Clever labels slow people down, and screen readers read only the label.'],
