@@ -1,40 +1,53 @@
-// Shared site data and helpers.
-import D from './data.json';
-export { D };
+// Shared site data, types and helpers.
+import raw from './data.json';
+import type { NavIconName } from '@/components/NavIcon';
 
-export const slug = (n) => n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
-export const pretty = (n) => n.replace(/([a-z])([A-Z])/g, '$1 $2');
-export const strip = (s) => s.replace(/<[^>]+>/g, '');
+export type Theme = 'light' | 'dark';
+export type Verdict = 'pass' | 'warn' | 'fail';
+export type Color = { n: string; v: string | Record<Theme, string>; u: string };
+export type TypeStyle = { g: string; fam: string; name: string; fontSize: string; lineHeight: string; fontWeight: number; letterSpacing?: string; usage?: string };
+export type Token = { name: string; value: string; usage: string };
+/** A documented component. Text fields hold light markdown: `code` and **bold** only. */
+export type Comp = { n: string; g: string; s: string; b: string[]; p: [string, string][]; f: string; id: string; h: number; code: string };
+export type Data = { comps: Comp[]; colors: Color[]; type: TypeStyle[]; space: Token[]; radius: Token[]; shadow: Token[]; grad: Token[]; gradNote: string; figma: string };
+/** HIG page slug, HIG page title, what HIG asks, and how MyCredo measures up. */
+export type HigEntry = [string, string, string[], [Verdict, string][]];
 
-export const FOUND = [
+export const D = raw as unknown as Data;
+
+export const slug = (n: string): string => n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+export const pretty = (n: string): string => n.replace(/([a-z])([A-Z])/g, '$1 $2');
+export const strip = (s: string): string => s.replace(/`|\*\*/g, '');
+
+export const FOUND: [path: string, title: string, icon: NavIconName][] = [
   ['', 'Overview', 'home'], ['typography', 'Typography', 'type'], ['colors', 'Colors', 'color'],
   ['spacing', 'Spacing', 'space'], ['radius', 'Radius & elevation', 'radius'], ['gradients', 'Gradients', 'grad'],
   ['icons', 'Icons', 'icons'], ['accessibility', 'Accessibility', 'a11y'], ['writing', 'Writing', 'write'],
 ];
 export const GROUPS = [...new Set(D.comps.map((c) => c.g))].filter((g) => g !== 'Foundations');
 export const COMPS = GROUPS.flatMap((g) => D.comps.filter((c) => c.g === g));
-export const BLURB = {
+export const BLURB: Record<string, string> = {
   Actions: 'Buttons, chips and the new-operation tile.', Inputs: 'Fields, OTP, amount entry and search.',
   Selection: 'Toggles, tabs, dropdowns and choice cards.', Feedback: 'Badges, alerts, results and progress.',
   Navigation: 'Top bars and the bottom tab bar.', 'Lists & data': 'Rows, transactions, contacts and summaries.',
   'Banking blocks': 'Accounts, loans and home-screen widgets.',
 };
-export const figmaUrl = (id) => (id ? D.figma.split('?')[0] + '?node-id=' + id.replace(':', '-') : D.figma);
+export const figmaUrl = (id?: string): string => (id ? D.figma.split('?')[0] + '?node-id=' + id.replace(':', '-') : D.figma);
 
 /* colour values and WCAG contrast (what HIG's Accessibility Inspector uses) */
-export const val = (c, t) => (typeof c.v === 'string' ? c.v : c.v[t]);
-export const tok = (n, t) => { const c = D.colors.find((x) => x.n === n); return c ? val(c, t) : null; };
-export const surf = (t) => tok('bg-additional', t);
-function hexA(h) { h = h.replace('#', ''); if (h.length < 6) h = h.split('').map((x) => x + x).join(''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).concat(h.length >= 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1); }
-function over(fg, bg) { const a = hexA(fg), b = hexA(bg); return [0, 1, 2].map((i) => Math.round(a[i] * a[3] + b[i] * (1 - a[3]))); }
-function relL(c) { const r = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r[0] + 0.7152 * r[1] + 0.0722 * r[2]; }
-const toHex = (c) => '#' + c.map((x) => x.toString(16).padStart(2, '0')).join('');
-export function ratio(fg, bg) { const B = over(bg, '#ffffff'), F = over(fg, toHex(B)); const a = relL(F), b = relL(B); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); }
-export function lum(hex, theme) { const a = hexA(hex); if (a[3] < 0.5) return theme === 'dark' ? 0 : 1; const [r, g, b] = a.map((x) => x / 255); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
-export const verdict = (r) => (r >= 4.5 ? ['pass', 'AA · any text'] : r >= 3 ? ['warn', 'Large or bold only'] : ['fail', 'Not for text']);
+export const val = (c: Color, t: Theme): string => (typeof c.v === 'string' ? c.v : c.v[t]);
+export const tok = (n: string, t: Theme): string => { const c = D.colors.find((x) => x.n === n); return c ? val(c, t) : '#000000'; };
+export const surf = (t: Theme): string => tok('bg-additional', t);
+function hexA(h: string): number[] { h = h.replace('#', ''); if (h.length < 6) h = h.split('').map((x) => x + x).join(''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).concat(h.length >= 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1); }
+function over(fg: string, bg: string): number[] { const a = hexA(fg), b = hexA(bg); return [0, 1, 2].map((i) => Math.round(a[i] * a[3] + b[i] * (1 - a[3]))); }
+function relL(c: number[]): number { const r = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r[0] + 0.7152 * r[1] + 0.0722 * r[2]; }
+const toHex = (c: number[]): string => '#' + c.map((x) => x.toString(16).padStart(2, '0')).join('');
+export function ratio(fg: string, bg: string): number { const B = over(bg, '#ffffff'), F = over(fg, toHex(B)); const a = relL(F), b = relL(B); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); }
+export function lum(hex: string, theme: Theme): number { const a = hexA(hex); if (a[3] < 0.5) return theme === 'dark' ? 0 : 1; const [r, g, b] = a.map((x) => x / 255); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
+export const verdict = (r: number): [Verdict, string] => (r >= 4.5 ? ['pass', 'AA · any text'] : r >= 3 ? ['warn', 'Large or bold only'] : ['fail', 'Not for text']);
 
 export const HIGU = 'https://developer.apple.com/design/human-interface-guidelines/';
-export const HIG = {
+export const HIG: Record<string, HigEntry> = {
  Button:['buttons','Buttons',['Hit region at least 44×44 pt. The small 40px button needs an invisible 44pt tap area.','One or two prominent (gradient) buttons per view; the rest secondary or text.','Use style, not size, to mark the preferred option in a pair.','Start labels with a verb: “გადარიცხვა”, not “კარგი”.','Never give the primary style to a destructive action; use destructive and pair it with Cancel.','When an action takes time, show a spinner inside the button and change the label (“იგზავნება…”).'],[['warn','Small size is 40px tall: extend the hit area to 44pt.'],['warn','White label on the gradient’s orange end is about 3:1. Fine for the 16px bold label, never for regular text.']]],
  IconButton:['buttons','Buttons',['Hit region at least 44×44 pt even when the icon is 24px.','Use familiar icons for familiar actions, and give every icon-only button an accessibility label.'],[['warn','40px variant: extend the hit area to 44pt.']]],
  FilterChip:['toggles','Toggles',['A chip that stays selected is a toggle-like button: make the selected state obvious by fill or a checkmark, not by colour alone.'],[]],

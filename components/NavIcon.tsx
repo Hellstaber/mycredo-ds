@@ -1,3 +1,5 @@
+import type { ReactElement } from 'react';
+
 const P = {
   home: <path d="M2.5 7L8 2.5 13.5 7v6.5h-11z" />,
   type: <path d="M3 4V3h10v1M8 3v10M6 13h4" />,
@@ -15,8 +17,10 @@ const P = {
   close: <path d="M4 4l8 8M12 4l-8 8" />,
   sun: <><circle cx="8" cy="8" r="3" /><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" /></>,
   moon: <path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z" />,
-  space22: <path d="M2 4v8M14 4v8M5 8h6" />,
-};
-export default function NavIcon({ name, size = 15 }) {
+} satisfies Record<string, ReactElement>;
+
+export type NavIconName = keyof typeof P;
+
+export default function NavIcon({ name, size = 15 }: { name: NavIconName; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{P[name]}</svg>;
 }

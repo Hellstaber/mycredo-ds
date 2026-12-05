@@ -2,13 +2,14 @@
 import { useState } from 'react';
 import { D } from '@/lib/site';
 
-const SAMPLES = { ka: 'გადარიცხვა ერთ შეხებაში', en: 'Your transfer arrives today' };
+type Script = 'ka' | 'en';
+
+const SAMPLES: Record<Script, string> = { ka: 'გადარიცხვა ერთ შეხებაში', en: 'Your transfer arrives today' };
 
 export default function TypeView() {
   const [text, setText] = useState('');
-  const [script, setScript] = useState('ka');
+  const [script, setScript] = useState<Script>('ka');
   const sample = text || SAMPLES[script];
-  let g0 = '';
   return (
     <>
       <span className="eyebrow">Foundations</span><h1>Typography</h1>
@@ -23,8 +24,8 @@ export default function TypeView() {
             <button aria-pressed={script === 'en'} onClick={() => setScript('en')}>Latin</button>
           </div>
         </div>
-        {D.type.map((t) => {
-          const head = t.g !== g0 ? (g0 = t.g, <div className="tgh">{t.g}</div>) : null;
+        {D.type.map((t, i) => {
+          const head = i === 0 || D.type[i - 1].g !== t.g ? <div className="tgh">{t.g}</div> : null;
           return (
             <div key={t.name}>{head}
               <div className="ts" data-copy={t.name} title={t.usage || ''}>

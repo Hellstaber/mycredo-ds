@@ -1,1 +1,3592 @@
-{"comps": [{"n": "Button", "g": "Actions", "s": "Pill button in four styles — primary (brand gradient), secondary, destructive and text — and three sizes (56 / 48 / 40px).", "b": ["Use one primary per screen for the main action (e.g. შესვლა, გაგრძელება); secondary for the alternative; destructive for delete/cancel-product; text for inline links like “დაგავიწყდა მონაცემები?”. Full-width primary buttons sit 24px from the screen edge (342px wide in the 390 frame). Hover = Gradient/5, press = Gradient/1 + Alpha/300 overlay, disabled = Alpha/100 with white label (low contrast in the source — keep it for disabled only)."], "p": [["variant", "<code>primary | secondary | destructive | text</code>"], ["size", "<code>large | medium | small</code>"], ["iconStart / iconEnd (icon name or node)", ""], ["fullWidth", ""], ["disabled", ""], ["onClick", ""]], "f": "Button page of the MyCredo Design System file", "id": "29:135", "h": 200, "code": "return h('div', null,\n      h('div', { className: 'row' }, h(M.Button, null, 'შესვლა'), h(M.Button, { variant: 'secondary' }, 'გაუქმება'), h(M.Button, { variant: 'destructive' }, 'წაშლა'), h(M.Button, { variant: 'text' }, 'რეგისტრაცია')),\n      h('div', { className: 'row' }, h(M.Button, { size: 'medium', iconStart: 'transfer' }, 'გადარიცხვა'), h(M.Button, { size: 'small', variant: 'secondary', iconEnd: 'chevron-right' }, 'ყველა'), h(M.Button, { disabled: true }, 'Disabled'), h(M.Button, { variant: 'secondary', disabled: true }, 'Disabled')));"}, {"n": "IconButton", "g": "Actions", "s": "Circle icon button (Button_Primary_circle, Button_Secondary_Circle) at 56 / 48 / 40px.", "b": ["Secondary circle buttons are the standard header actions in navigation bars (48px in large/home bars, 40px in the transfer bar). Always pass <code>label</code> for screen readers."], "p": [["icon", ""], ["label (required)", ""], ["variant", "<code>primary | secondary</code>"], ["size", "<code>large | medium | small</code>"], ["disabled", ""]], "f": "Button page of the MyCredo Design System file", "id": "29:423", "h": 96, "code": "return h('div', { className: 'row' }, h(M.IconButton, { variant: 'primary', icon: 'add', label: 'Add' }), h(M.IconButton, { icon: 'notification', label: 'Notifications' }), h(M.IconButton, { size: 'medium', icon: 'search', label: 'Search' }), h(M.IconButton, { size: 'small', icon: 'close', label: 'Close' }), h(M.IconButton, { disabled: true, icon: 'more', label: 'More' }));"}, {"n": "FilterChip", "g": "Actions", "s": "Outlined filter pill that opens a dropdown (Filter).", "b": ["Height 40, 1px Grayscale/100 border on Background/Additional; hover Black/Alpha 4% + Grayscale/200. Active is drawn here as Secondary/500 on Background/Secondary (the Active variant's fill was not read)."], "p": [["iconStart", ""], ["iconEnd (default chevron-down)", ""], ["active", ""], ["onClick", ""]], "f": "Dropdown & Filters 10603:918", "id": "10603:918", "h": 70, "code": "return h('div',{className:'row'},h(M.FilterChip,{iconStart:'clock'},'დროპდაუნ'),h(M.FilterChip,{active:true},'ბარათები'));"}, {"n": "NewOperationButton", "g": "Actions", "s": "Dashed-style \"add new\" row (New_operation_button) on Secondary/50.", "b": [], "p": [["children", ""], ["onClick", ""]], "f": "Content 163:4795", "id": "163:4795", "h": 70, "code": "return h('div',{className:'col'},h(M.NewOperationButton,null,'გადარიცხე ახალ მიმღებთან'));"}, {"n": "SmallList", "g": "Actions", "s": "Compact navigation row (Small list) on Background/Additional.", "b": [], "p": [["children", ""], ["onClick", ""]], "f": "Content 370:649", "id": "370:649", "h": 70, "code": "return h('div',{className:'col'},h(M.SmallList,null,'სესხის საწყისი თანხა'));"}, {"n": "InputField", "g": "Inputs", "s": "Text input with a floating label (Input_field), and a multiline variant (Text_Field).", "b": ["States follow the file: default (Background/Main fill, label Alpha/600), typing (Background/Additional + 1px Secondary/500 border, label floats to 12px Alpha/300), filled (Alpha/50), error (Background/System/Negative fill, helper in Negative/500), disabled (Alpha/50, label Alpha/200). Height 64, radius 16, 24px side padding; helper text 12px sits 4px below. Optional 20px start/end slots for icons (eye toggle, clear, dropdown arrow)."], "p": [["label", ""], ["value / defaultValue / onChange(value)", ""], ["helper", ""], ["error (true or message)", ""], ["disabled", ""], ["iconStart / iconEnd", ""], ["type", ""], ["inputMode", ""], ["multiline + rows (Text_Field, 164px tall)", ""]], "f": "Input page of the MyCredo Design System file", "id": "47:312", "h": 330, "code": "return h('div', { className: 'col card' },\n      h(M.InputField, { label: 'სახელი', helper: 'Informative Text' }),\n      h(M.InputField, { label: 'პაროლი', type: 'password', defaultValue: 'secret12', iconEnd: 'eye-off' }),\n      h(M.InputField, { label: 'პირადი ნომერი', defaultValue: '0100', error: 'Error Text' }),\n      h(M.InputField, { label: 'Disabled', disabled: true }));"}, {"n": "OtpInput", "g": "Inputs", "s": "One-time code input: 64×64 cells, radius 16 (OTP_Input).", "b": ["Default cell Background/Main, focused cell Background/Additional with a Secondary/500 border, filled cell Alpha/100 with a 16px medium digit. Focus moves forward on entry and back on Backspace. Use with SMS confirmation; pair with a text button to resend the code."], "p": [["length (default 4)", ""], ["value / defaultValue / onChange(code)", ""], ["error", ""], ["disabled", ""], ["label (aria)", ""]], "f": "Input page of the MyCredo Design System file", "id": "77:1829", "h": 100, "code": "return h('div', { className: 'col' }, h(M.OtpInput, { defaultValue: '24' }), h(M.OtpInput, { defaultValue: '1234', error: true }));"}, {"n": "AmountInput", "g": "Inputs", "s": "Large amount entry for transfers and payments (Transfer_Amount): 48px bold value with a currency suffix and a 1px underline.", "b": ["Underline Alpha/200, Secondary/500 when focused, Negative/500 on error (the helper turns Negative/500 too). Label and helper are 14px Alpha/400."], "p": [["label", ""], ["value / defaultValue / onChange", ""], ["currency (default ₾)", ""], ["helper", ""], ["error", ""]], "f": "Input page of the MyCredo Design System file", "id": "112:1852", "h": 150, "code": "return h('div', { className: 'row' }, h(M.AmountInput, { label: 'თანხა', helper: 'ხელმისაწვდომი: 1,250.00 ₾' }), h(M.AmountInput, { label: 'თანხა', defaultValue: '24.5', helper: 'Additional Text' }), h(M.AmountInput, { label: 'თანხა', defaultValue: '9000', error: 'არასაკმარისი თანხა' }));"}, {"n": "Search", "g": "Inputs", "s": "Pill search field (Search), 48px tall on Secondary/50.", "b": ["Hover Secondary/100; placeholder Alpha/300, value Alpha/900; a 20px clear icon appears while typing."], "p": [["value / defaultValue / onChange", ""], ["placeholder", ""]], "f": "Search 56:370", "id": "56:370", "h": 80, "code": "return h('div',{className:'col'},h(M.Search,{placeholder:'Search'}),h(M.Search,{defaultValue:'Magti'}));"}, {"n": "AccountSelect", "g": "Inputs", "s": "Account picker field (Account_Dropdown, Insurance_Dropdown) on Background/Main.", "b": [], "p": [["label", ""], ["value {title,iban,amount,media}", ""], ["placeholder", ""], ["onClick", ""]], "f": "Content 978:1930", "id": "978:1930", "h": 110, "code": "return h('div',{className:'col'},h(M.AccountSelect,{label:'Title'}),h(M.AccountSelect,{label:'საიდან',value:{title:'MasterCard Standard',iban:'GE68CB*****0005',amount:'573.03 ₾'}}));"}, {"n": "DueRow", "g": "Inputs", "s": "Bill row with checkbox and editable amount (Due, Due_Input).", "b": ["Amount pill: Alpha/50, radius 40, 104×40; focused it turns white with a Secondary/500 border."], "p": [["title", ""], ["description", ""], ["icon", ""], ["amount", ""], ["defaultChecked", ""]], "f": "Content 975:952, 975:842", "id": "975:952", "h": 90, "code": "return h('div',{style:{maxWidth:492,background:'var(--bg-additional)',paddingTop:12}},h(M.DueRow,{title:'Telasi',description:'ელექტროენერგია',amount:'22.00'}));"}, {"n": "Checkbox", "g": "Selection", "s": "20px checkbox with label and optional description (Check_Base, Checkbox).", "b": ["Box radius 6, 2px Grayscale/200 border; hover Secondary/600; checked Secondary/500 fill with a white check; disabled Alpha/100 + Alpha/200; checked-disabled Grayscale/300. Label 14px Grayscale/900, description 12px Alpha/500, 8px from the box."], "p": [["label", ""], ["description", ""], ["checked / defaultChecked / onChange(bool)", ""], ["disabled", ""]], "f": "Checkbox page of the MyCredo Design System file", "id": "27:708", "h": 120, "code": "return h('div', { className: 'row' }, h(M.Checkbox, { label: 'Label', description: 'Description' }), h(M.Checkbox, { label: 'ვეთანხმები პირობებს', defaultChecked: true }), h(M.Checkbox, { label: 'Disabled', disabled: true }), h(M.Checkbox, { label: 'Checked disabled', checked: true, disabled: true }));"}, {"n": "Radio", "g": "Selection", "s": "20px radio (Radio_Base, Radio Button) with label and description.", "b": ["2px Grayscale/200 ring; hover Secondary/600; selected Secondary/500 ring with a 12px Secondary/500 dot; disabled Alpha/100 fill; selected-disabled Grayscale/300."], "p": [["name", ""], ["value", ""], ["checked", ""], ["onChange(value)", ""], ["label", ""], ["description", ""], ["disabled. Group state is owned by the consumer", ""]], "f": "Radio Button page of the MyCredo Design System file", "id": "27:812", "h": 100, "code": "var s = React.useState('a');\n    return h('div', { className: 'row' }, ['a', 'b'].map(function (v) { return h(M.Radio, { key: v, name: 'r', value: v, checked: s[0] === v, onChange: s[1], label: v === 'a' ? 'ლარი' : 'დოლარი', description: 'Description' }); }), h(M.Radio, { label: 'Disabled', disabled: true }), h(M.Radio, { label: 'Checked disabled', checked: true, disabled: true }));"}, {"n": "RadioBox", "g": "Selection", "s": "Selectable card holding a radio (Radio Button box): padding 16, radius 16, 2px border.", "b": ["Unselected: Background/Additional with a Grayscale/100 border (Grayscale/200 on hover). Selected: Background/Secondary tint with a Secondary/500 border. Use for 2–4 mutually exclusive plans, currencies or delivery options."], "p": [["same as Radio", ""]], "f": "Radio Button page of the MyCredo Design System file", "id": "571:1310", "h": 130, "code": "var s = React.useState('gel');\n    return h('div', { className: 'row' }, [['gel', 'ლარი'], ['usd', 'დოლარი'], ['eur', 'ევრო']].map(function (o) { return h(M.RadioBox, { key: o[0], name: 'cur', value: o[0], checked: s[0] === o[0], onChange: s[1], label: o[1], description: 'ანგარიში' }); }));"}, {"n": "Switch", "g": "Selection", "s": "On/off switch, 44×24 (Switch).", "b": ["Off track Alpha/200, on track Secondary/500, 20px knob in Background/Additional. Takes effect immediately — use a checkbox when the choice is submitted with a form."], "p": [["checked / defaultChecked / onChange(bool)", ""], ["label or ariaLabel", ""], ["disabled", ""]], "f": "Checkbox page of the MyCredo Design System file", "id": "1738:23225", "h": 80, "code": "return h('div', { className: 'row' }, h(M.Switch, { label: 'Face ID' }), h(M.Switch, { defaultChecked: true, label: 'შეტყობინებები' }), h(M.Switch, { disabled: true, ariaLabel: 'Disabled' }));"}, {"n": "Tabs", "g": "Selection", "s": "Two-option segmented control (Tab_group, Tab).", "b": ["Background/Main track with a Background/Secondary 1px ring, padding 6, fully round; the selected tab is a Background/Additional pill. An 8px Negative/500 dot flags news on a tab."], "p": [["items (strings or {label,dot})", ""], ["value / defaultValue", ""], ["onChange(index)", ""]], "f": "Content 4167:1451", "id": "4167:1451", "h": 80, "code": "return h('div',{className:'col'},h(M.Tabs,{items:['ანგარიშები',{label:'ბარათები',dot:true}]}));"}, {"n": "Dropdown", "g": "Selection", "s": "Menu panel (dropDown / simple) of 32px rows (row).", "b": ["Background/Additional, radius 8, padding 12, Dropdown shadow. Rows: 14px medium Grayscale/700, optional checkbox and 24px icons, hover Black/Alpha 4%."], "p": [["items (strings or DropdownRow props)", ""], ["checkable", ""]], "f": "Dropdown & Filters 10603:2212, 10606:4008", "id": "10603:2212", "h": 230, "code": "return h('div',{className:'row'},h(M.Dropdown,{checkable:true,items:[{label:'დასახელება',checked:true},{label:'დასახელება'},{label:'დასახელება'},{label:'დასახელება'}]}),h(M.Dropdown,{items:[{label:'Visa',iconStart:'card'},{label:'ანგარიში',iconStart:'bank'},{label:'სხვა',iconStart:'more'}]}));"}, {"n": "DropdownRow", "g": "Selection", "s": "One row of a dropdown menu (row).", "b": [], "p": [["label", ""], ["iconStart", ""], ["iconEnd", ""], ["checkable", ""], ["checked", ""], ["onClick", ""]], "f": "Dropdown & Filters 10606:4008", "id": "10606:4008", "h": 60, "code": "return h('div',{style:{width:288,padding:12,background:'var(--bg-additional)'}},h(M.DropdownRow,{label:'დასახელება',iconStart:'home'}));"}, {"n": "Accordion", "g": "Selection", "s": "Expandable section (Accordion Item).", "b": ["1px Grayscale/100 border, radius 8, padding 16; 16px medium title with a chevron; body 16px Grayscale/700."], "p": [["title", ""], ["children", ""], ["open / defaultOpen", ""], ["onToggle", ""]], "f": "Dropdown & Filters 10625:1445", "id": "10625:1445", "h": 160, "code": "return h('div',{className:'col'},h(M.Accordion,{title:'სათაური'},'ტექსტი'),h(M.Accordion,{title:'სათაური',defaultOpen:true},'აქ უნდა იყოს დიდი ტექსტი'));"}, {"n": "CurrencyOption", "g": "Selection", "s": "Currency choice row with radio (Select currency Base).", "b": ["Alpha/50 fill, radius 12, 48px. Flags are not imported: pass <code>flag</code>."], "p": [["label", ""], ["amount", ""], ["flag", ""], ["selected", ""], ["onClick", ""]], "f": "Content 4924:1359", "id": "4924:1359", "h": 130, "code": "return h('div',{className:'col'},h(M.CurrencyOption,{label:'GEL',amount:'16,600 ₾',selected:true}),h(M.CurrencyOption,{label:'USD',amount:'0 $'}));"}, {"n": "SelectableCard", "g": "Selection", "s": "Option card with a radio and detail rows (Top_up_Credit_Card, Insurance).", "b": ["Background/Additional with a Grayscale/100 border, radius 16, padding 16."], "p": [["title", ""], ["amount", ""], ["rows [[label,value]]", ""], ["selected", ""], ["onClick", ""], ["children", ""]], "f": "Content 4702:1794, 2698:1039", "id": "4702:1794", "h": 220, "code": "return h('div',{className:'col'},h(M.SelectableCard,{title:'Title',amount:'0.00₾',rows:[['Title','Title'],['Title','Title']]}),h(M.SelectableCard,{title:'Title',amount:'120.00₾',selected:true}));"}, {"n": "AccountOption", "g": "Selection", "s": "Selectable account/card row for P2P and transfers (P2P transaction).", "b": ["Selected adds a Secondary/500 border on Background/Secondary (inferred). Card art is not imported: pass your own <code>media</code>."], "p": [["title", ""], ["iban", ""], ["amount", ""], ["starred", ""], ["media", ""], ["selected", ""], ["onClick", ""]], "f": "Content 4028:1221", "id": "4028:1221", "h": 180, "code": "return h('div',{className:'col'},h(M.AccountOption,{title:'MasterCard Standard',starred:true,iban:'GE68CB*****0005',amount:'573.03 ₾'}),h(M.AccountOption,{title:'Visa Gold',iban:'GE12CB*****1234',amount:'12.40 ₾',selected:true}));"}, {"n": "Badge", "g": "Feedback", "s": "Pill label and filter chip (Badge): large 32px / small 24px, optional 20 / 16px icons.", "b": ["Default Alpha/50 fill with Alpha/900 text; Fill=ON uses Grayscale/800 with Grayscale/00 text (selected filter chip); Stroke=ON adds a 1px Alpha/50 border; disabled text Alpha/300. Pass onClick to render it as a button (filter chips, tab pills)."], "p": [["size", "<code>large | small</code>"], ["filled", ""], ["stroke", ""], ["iconStart / iconEnd", ""], ["disabled", ""], ["onClick", ""]], "f": "Badge page of the MyCredo Design System file", "id": "48:1850", "h": 110, "code": "return h('div', null,\n      h('div', { className: 'row' }, h(M.Badge, { iconStart: 'hub' }, 'Label'), h(M.Badge, { filled: true }, 'ყველა'), h(M.Badge, { stroke: true }, 'ბარათები'), h(M.Badge, { disabled: true }, 'Disabled')),\n      h('div', { className: 'row' }, h(M.Badge, { size: 'small' }, 'Label'), h(M.Badge, { size: 'small', filled: true }, 'Filled'), h(M.Badge, { size: 'small', stroke: true, iconStart: 'lock' }, 'დაბლოკილი')));"}, {"n": "StatusBadge", "g": "Feedback", "s": "Status pill for loans, payments and applications (badge-feedback).", "b": ["Tones map to the 10% system backgrounds with 700 text: positive (Background/System/Positive + Positive/700), informative, warning (Notice), negative, and neutral (Black/Alpha 4% + Grayscale/700). Medium 16px medium text, small 12px."], "p": [["tone", "<code>positive | neutral | informative | warning | negative</code>"], ["size", "<code>medium | small</code>"], ["icon (name, node, or false)", ""]], "f": "Badge page of the MyCredo Design System file", "id": "10191:716", "h": 110, "code": "return h('div', null,\n      h('div', { className: 'row' }, ['positive', 'neutral', 'informative', 'warning', 'negative'].map(function (t) { return h(M.StatusBadge, { key: t, tone: t }, 'დამტკიცებული'); })),\n      h('div', { className: 'row' }, ['positive', 'warning', 'negative'].map(function (t) { return h(M.StatusBadge, { key: t, tone: t, size: 'small' }, 'დამტკიცებული'); })));"}, {"n": "CardStatus", "g": "Feedback", "s": "Tiny card-state tag (Card status): blocked, not active, digital.", "b": ["Blocked is Negative/100 with Negative/600 10px text; the other two are drawn with Notice and Informative tints (their fills were not read)."], "p": [["status", "<code>blocked | inactive | digital</code>"], ["children", ""]], "f": "Content 3704:1396", "id": "3704:1396", "h": 60, "code": "return h('div',{className:'row'},h(M.CardStatus,{status:'blocked'},'დაბლოკილი'),h(M.CardStatus,{status:'inactive'},'არააქტიური'),h(M.CardStatus,{status:'digital'},'ციფრული'));"}, {"n": "InlineFeedback", "g": "Feedback", "s": "Bordered inline message inside a form or screen (Inline Fedback).", "b": ["Padding 16, radius 16, 2px border, 20px icon, 14px text. Info uses Informative/50 fill, Informative/200 border and Informative/800 text; success, warning (Notice) and negative follow the same 50 / 200 / 800 steps (fills read from the file; borders and text assumed to follow the info variant)."], "p": [["tone", "<code>info | success | warning | negative</code>"], ["icon", ""], ["children", ""]], "f": "Feedback page of the MyCredo Design System file", "id": "354:1093", "h": 260, "code": "return h('div', { className: 'col' }, ['info', 'success', 'warning', 'negative'].map(function (t) { return h(M.InlineFeedback, { key: t, tone: t }, 'Inline feedback description'); }));"}, {"n": "SmallFeedback", "g": "Feedback", "s": "Icon + one line of coloured text (Small Feedback), for hints under a field or a section.", "b": ["Info is Informative/600 with a 24px icon and 14px text, 6px gap; success, warning and error use the 600 step of their system colour."], "p": [["tone", "<code>info | success | warning | error</code>"], ["icon", ""], ["children", ""]], "f": "Feedback page of the MyCredo Design System file", "id": "356:1854", "h": 80, "code": "return h('div', { className: 'row' }, ['info', 'success', 'warning', 'error'].map(function (t) { return h(M.SmallFeedback, { key: t, tone: t }, 'Small Feedback'); }));"}, {"n": "Alert", "g": "Feedback", "s": "Full-width banner that drops from the top (Alert).", "b": ["Success: Positive/300 fill, Positive/800 text, a 40px Positive/600 icon disc; error and warning follow the same 300 / 600 / 800 steps. Top padding is 80 in the file to clear the status bar."], "p": [["tone", "<code>success | error | warning | info</code>"], ["title", ""], ["children", ""], ["icon", ""], ["onClose", ""]], "f": "Content 1009:3518", "id": "1009:3518", "h": 340, "code": "return h('div',{style:{maxWidth:390}},['success','error','warning'].map(function(t){return h(M.Alert,{key:t,tone:t,title:'All Done',onClose:function(){}},'Information Text here');}));"}, {"n": "Result", "g": "Feedback", "s": "Outcome illustration with title (Result, System_feedback): three nested circles and an icon.", "b": ["144 / 114 / 72px discs in the 50 / 200 / 500 steps of the tone; title 20px bold, text 14px Grayscale/500. Use on success and error screens."], "p": [["tone", "<code>success | error | warning | info</code>"], ["title", ""], ["children", ""], ["icon", ""]], "f": "Feedback 360:83, Content 979:2100", "id": "360:83", "h": 240, "code": "return h('div',{className:'row',style:{gap:40}},h(M.Result,{tone:'success',title:'სათაური'},'ქვეტექსტი'),h(M.Result,{tone:'error',title:'შეცდომა'},'ქვეტექსტი'));"}, {"n": "Tooltip", "g": "Feedback", "s": "Dark tooltip bubble (Tooltip) with a 10×6 pointer.", "b": ["Alpha/700 fill, white 12px text, padding 8/16, radius 12. Placement only draws the pointer; positioning is up to the consumer."], "p": [["placement", "<code>top | bottom | left | right | none</code>"], ["children", ""]], "f": "Tooltip 3753:1493", "id": "3753:1493", "h": 80, "code": "return h('div',{className:'row'},h(M.Tooltip,{placement:'top'},'Tooltip top'),h(M.Tooltip,{placement:'bottom'},'Tooltip bottom'),h(M.Tooltip,{placement:'left'},'Left'),h(M.Tooltip,{placement:'none'},'Tooltip centre'));"}, {"n": "ProgressBar", "g": "Feedback", "s": "3px step progress line (Progress Bar) under the page navigation bar.", "b": ["Track Alpha/50, fill Positive/500. Steps come in quarters in the file (1/4 … 4/4)."], "p": [["value (0–1)", ""]], "f": "Progress 50:1350", "id": "50:1350", "h": 60, "code": "return h('div',{className:'col'},h(M.ProgressBar,{value:.25}),h(M.ProgressBar,{value:.75}));"}, {"n": "CarouselDots", "g": "Feedback", "s": "Pager dots for carousels (Carousel dots): 8px dots, 4px apart.", "b": ["Inactive Secondary/50, active filled with the brand gradient."], "p": [["count", ""], ["index", ""]], "f": "Slider carousel 375:699", "id": "375:699", "h": 50, "code": "return h('div',{className:'row'},h(M.CarouselDots,{index:0}),h(M.CarouselDots,{index:1}),h(M.CarouselDots,{index:2,count:4}));"}, {"n": "EmptyState", "g": "Feedback", "s": "Empty screen state (Empty State): icon disc, title, text, up to two full-width buttons.", "b": [], "p": [["icon", ""], ["title", ""], ["children", ""], ["primaryAction {label,onClick}", ""], ["secondaryAction", ""]], "f": "Content 3700:1210", "id": "3700:1210", "h": 330, "code": "return h('div',{style:{maxWidth:390,paddingTop:16}},h(M.EmptyState,{title:'ტრანზაქციები ცარიელია',primaryAction:{label:'გადარიცხვა'},secondaryAction:{label:'შევსება'}},'პირველი ტრანზაქციის შემდეგ აქ გამოჩნდება'));"}, {"n": "Disclaimer", "g": "Feedback", "s": "Info box with a bold title (Disclamer_Box) on Background/Main.", "b": [], "p": [["title", ""], ["children", ""]], "f": "Content 4922:1595", "id": "4922:1595", "h": 120, "code": "return h('div',{className:'col'},h(M.Disclaimer,{title:'საიდან'},'აირჩიეთ ანგარიში, საიდანაც გსურთ თანხის ჩამოჭრა'));"}, {"n": "NavigationBar", "g": "Navigation", "s": "App headers: home (avatar + greeting), large title, transfer (back + recipient), and page with step counter and progress.", "b": ["All are 390 wide with 24px side padding. Actions are secondary circle buttons (48px in home/large/page, 40px in the transfer bar). The default bar has a 1px Alpha/50 bottom hairline; the page bar ends in a 3px Positive/500 progress bar."], "p": [["variant", "<code>home | large | default | page</code>"], ["title", ""], ["subtitle", ""], ["name", ""], ["greeting", ""], ["avatar", ""], ["media", ""], ["actions [{icon,label,onClick}]", ""], ["step", ""], ["steps", ""], ["onBack", ""]], "f": "Navigation Bars 50:1186, 50:445, 50:1290, 55:384", "id": "50:1290", "h": 420, "code": "return h('div',{className:'col',style:{maxWidth:390,padding:0,gap:8}},h(M.NavigationBar,{variant:'home',name:'Username',greeting:'Welcome',actions:[{icon:'notification',label:'Notifications'},{icon:'more',label:'Menu'}]}),h(M.NavigationBar,{variant:'large',title:'ბარათები',subtitle:'Additonal Text',actions:[{icon:'search',label:'Search'},{icon:'add',label:'Add'}]}),h(M.NavigationBar,{title:'Terry Vetrovs',subtitle:'Transfer to',media:h(M.ListSlot,{type:'logo'}),actions:[{icon:'star',label:'Favourite'},{icon:'more',label:'More'}]}),h(M.NavigationBar,{variant:'page',title:'Page Title',step:2,steps:4,actions:[{icon:'close',label:'Close'}]}));"}, {"n": "TabBar", "g": "Navigation", "s": "Bottom tab bar with 4–5 items (Tabbar, Tabbar_Base).", "b": ["Background/Additional with a top Alpha/50 hairline; 20px icon over a 10px medium label; active item in Primary/500, inactive Grayscale/600."], "p": [["items [{icon,label,id}]", ""], ["value", ""], ["onChange", ""]], "f": "Tabbar 58:422", "id": "58:422", "h": 90, "code": "var s=React.useState(0);return h('div',{style:{maxWidth:390}},h(M.TabBar,{value:s[0],onChange:s[1],items:[{icon:'home',label:'მთავარი'},{icon:'transfer',label:'გადარიცხვები'},{icon:'card',label:'პროდუქტები'},{icon:'clock',label:'ისტორია'},{icon:'more',label:'მეტი'}]}));"}, {"n": "ListItem", "g": "Lists & data", "s": "The 53px list row (List, List_Item, Chat_List): slot, title + description, trailing element, inset hairline.", "b": ["Row padding 24px sides, 12px between slot and text; title 14px Grayscale/900, description 12px Alpha/400; divider 1px Alpha/50 inset 24px (flush on the last row)."], "p": [["title", ""], ["description", ""], ["overline", ""], ["start", ""], ["end", ""], ["amount", ""], ["amountTone", ""], ["badge", ""], ["divider", ""], ["inset", ""], ["onClick", ""]], "f": "Content 64:1388, 78:1446, 4111:1399", "id": "64:1388", "h": 140, "code": "return h('div',{style:{maxWidth:390,background:'var(--bg-additional)',paddingTop:12}},h(M.ListItem,{title:'Label',description:'Description',start:h(M.ListSlot,{type:'label',label:'12'}),end:h(M.Icon,{name:'chevron-right',size:20})}),h(M.ListItem,{overline:'Title',title:'Content',end:h(M.Icon,{name:'copy',size:20})}));"}, {"n": "ListSlot", "g": "Lists & data", "s": "The 40/48px leading circle of list rows (List_slot): icon, logo, avatar, image, label, flag.", "b": ["Icon slots sit on Secondary/50 with a 1px Alpha/100 ring; logos and images on Background/Additional; label slots show a red count. Transactions wrap the slot in a Background/Main disc."], "p": [["type", "<code>icon | logo | image | avatar | label | bigger-icon</code>"], ["icon", ""], ["src", ""], ["name", ""], ["label", ""], ["size", ""], ["tone", "<code>secondary | neutral</code>"]], "f": "Content 62:1291", "id": "62:1291", "h": 80, "code": "return h('div',{className:'row'},h(M.ListSlot,{type:'icon',icon:'transfer'}),h(M.ListSlot,{type:'logo'}),h(M.ListSlot,{type:'avatar',name:'Ana Beridze'}),h(M.ListSlot,{type:'label',label:'12'}),h(M.ListSlot,{type:'icon',icon:'card',size:48,tone:'neutral'}));"}, {"n": "Avatar", "g": "Lists & data", "s": "Round avatar (Avatar, 32px master, used at 40–64px) with a photo or initials.", "b": ["Photos from the file are not imported; without <code>src</code> it shows initials on Secondary/100, or a person icon."], "p": [["name", ""], ["src", ""], ["size (px)", ""]], "f": "Avatars 50:970", "id": "50:970", "h": 90, "code": "return h('div',{className:'row'},h(M.Avatar,{name:'David Sarajishvili',size:64}),h(M.Avatar,{name:'Nino K',size:48}),h(M.Avatar,{size:40}),h(M.Avatar,{name:'Terry Vetrovs',size:32}));"}, {"n": "Transaction", "g": "Lists & data", "s": "Transaction history row (Transaction): outcome, income, blocked.", "b": ["Outcome amounts are Grayscale/900 with a minus; income Positive/600; blocked shows a small stroked badge instead of the meta line."], "p": [["type", "<code>outcome | income | blocked</code>"], ["title", ""], ["amount", ""], ["currency", ""], ["meta", ""], ["icon", ""], ["media", ""], ["blockedLabel", ""], ["onClick", ""]], "f": "Content 64:1579", "id": "64:1579", "h": 200, "code": "return h('div',{style:{maxWidth:390,background:'var(--bg-additional)',paddingTop:12,display:'flex',flexDirection:'column',gap:12}},h(M.Transaction,{title:'Transaction Title',amount:'45.00',meta:'13:35 • გადახდა'}),h(M.Transaction,{type:'income',title:'Transaction Title',amount:'45.00',meta:'13:35 • ჩარიცხვა'}),h(M.Transaction,{type:'blocked',title:'Transaction Title',amount:'45.00'}));"}, {"n": "Contact", "g": "Lists & data", "s": "Contact row (Contact) with avatar and a transfer action.", "b": [], "p": [["name", ""], ["description", ""], ["avatar", ""], ["onAction", ""], ["actionIcon", ""], ["actionLabel", ""]], "f": "Content 76:1445", "id": "76:1445", "h": 80, "code": "return h('div',{style:{maxWidth:390,background:'var(--bg-additional)',paddingTop:12}},h(M.Contact,{name:'Ana Beridze',description:'+995 5XX XX XX XX',onAction:function(){}}));"}, {"n": "KeyValue", "g": "Lists & data", "s": "Label–value line used in receipts and schedules (List_Text).", "b": ["Label 14px Grayscale/700, value 14px medium Grayscale/900; a 1px Alpha/50 rule separates rows."], "p": [["label", ""], ["value", ""], ["divider", ""]], "f": "Content 980:2183", "id": "980:2183", "h": 110, "code": "return h('div',{className:'col'},h(M.KeyValue,{label:'Title',value:'Title',divider:false}),h(M.KeyValue,{label:'საკომისიო',value:'0.00 ₾'}));"}, {"n": "Divider", "g": "Lists & data", "s": "Hairline divider, optionally with centred text (Divider).", "b": [], "p": [["label", ""]], "f": "Content 3748:1311", "id": "3748:1311", "h": 70, "code": "return h('div',{className:'col'},h(M.Divider,{label:'Or'}),h(M.Divider));"}, {"n": "CheckListItem", "g": "Lists & data", "s": "Benefit / requirement line with a small green disc (Check_list).", "b": [], "p": [["title", ""], ["description", ""], ["icon", ""]], "f": "Content 134:3175", "id": "134:3175", "h": 80, "code": "return h('div',{className:'row'},h(M.CheckListItem,{title:'Long Text here',description:'Description text here'}));"}, {"n": "Schedule", "g": "Lists & data", "s": "Collapsible payment-schedule card (Schedule) built from key–value rows.", "b": [], "p": [["title", ""], ["date", ""], ["rows [[label, value]]", ""], ["defaultOpen", ""]], "f": "Content 5539:2147", "id": "5539:2147", "h": 280, "code": "return h('div',{className:'col'},h(M.Schedule,{title:'TItle',date:'15.12.2026',rows:[['ძირი','300.00 ₾'],['პროცენტი','42.00 ₾'],['საკომისიო','0.00 ₾'],['ჯამი','342.00 ₾']]}));"}, {"n": "SummaryTiles", "g": "Lists & data", "s": "Outgoing / incoming totals for history filters (Transaction_Filter).", "b": ["Primary/100 and Positive/100 tiles, radius 16; 10px medium label over 14px value."], "p": [["items [{label,value,tone", "<code>primary | positive</code>}]"]], "f": "Content 983:2486", "id": "983:2486", "h": 90, "code": "return h('div',{className:'col'},h(M.SummaryTiles,{items:[{label:'გადარიცხვა',value:'94,000.00 ₾',tone:'primary'},{label:'ჩარიცხვა',value:'94,000.00 ₾',tone:'positive'}]}));"}, {"n": "AccountCard", "g": "Banking blocks", "s": "Account balance card (Card): name, status, balance, currency chips.", "b": ["Secondary/100 with a 1px Alpha/100 border, radius 16, 136px tall; balance 20px bold."], "p": [["name", ""], ["starred", ""], ["status", ""], ["balance", ""], ["currencies", ""]], "f": "Content 3704:2046", "id": "3704:2046", "h": 160, "code": "return h('div',{className:'col'},h(M.AccountCard,{name:'სახელფასო',starred:true,balance:'16,600.00 ₾',status:h(M.CardStatus,{status:'blocked'},'დაბლოკილი'),currencies:['₾ 16,600','$ 0','€ 0']}));"}, {"n": "LoanCard", "g": "Banking blocks", "s": "Loan application card (Loan_list): accepted, in process, rejected.", "b": [], "p": [["title", ""], ["amount", ""], ["date", ""], ["status", "<code>accepted | process | rejected</code>"], ["statusLabel", ""], ["icon", ""]], "f": "Content 142:3607", "id": "142:3607", "h": 360, "code": "return h('div',{className:'col'},h(M.LoanCard,{title:'სამომხმარებლო სესხი',amount:'5,000.00 ₾',date:'08 აგვ. 2023',status:'accepted',statusLabel:'დამტკიცებული'}),h(M.LoanCard,{title:'სესხი',amount:'2,000.00 ₾',date:'08 აგვ. 2023',status:'process',statusLabel:'განხილვაში'}),h(M.LoanCard,{title:'სესხი',amount:'900.00 ₾',date:'08 აგვ. 2023',status:'rejected',statusLabel:'უარყოფილი'}));"}, {"n": "CategoryCard", "g": "Banking blocks", "s": "Product category card (Categories_Horizontal, Categories_Vertical, Phone_service).", "b": ["Horizontal: Secondary/50, radius 16, 48px media, chevron, optional rate pills and a footnote. Vertical: 165 wide on Background/Secondary with a badge."], "p": [["vertical", ""], ["icon", ""], ["title", ""], ["description", ""], ["badge", ""], ["rates", ""], ["note", ""], ["onClick", ""]], "f": "Content 3796:1867, 990:2888, 985:2577", "id": "3796:1867", "h": 200, "code": "return h('div',{className:'row'},h(M.CategoryCard,{icon:'card',title:'სამომხმარებლო',description:'ეფექტური 12.3%-დან',rates:['₾ 9.95%','$ 9.5%','€ 8%'],note:'ეფექტური - ₾9.95%-მდე'}),h(M.CategoryCard,{vertical:true,icon:'bank',badge:'New',title:'სათაური',description:'ეფექტური 12.3%-დან ლარში'}));"}, {"n": "Shortcut", "g": "Banking blocks", "s": "Home shortcut (Shortcut): 72px translucent disc with a white label, placed on the brand gradient header.", "b": ["Disc White/Alpha 4%, 24px icon, 12px medium white label; an optional 16px star badge on Notice/100."], "p": [["icon", ""], ["label", ""], ["starred", ""], ["onClick", ""]], "f": "Content 59:1758", "id": "59:1758", "h": 140, "code": "return h('div',{className:'row',style:{background:'var(--gradient-4)'}},h(M.Shortcut,{icon:'transfer',label:'გადარიცხვა'}),h(M.Shortcut,{icon:'card',label:'ბარათები',starred:true}),h(M.Shortcut,{icon:'add',label:'Long Title'}));"}, {"n": "FavouriteItem", "g": "Banking blocks", "s": "Favourite payee tile (Favurite_Item): 64px avatar, name, due amount.", "b": ["Due amount in Negative/600, 12px."], "p": [["name", ""], ["amount", ""], ["avatar", ""], ["onClick", ""]], "f": "Content 971:1291", "id": "971:1291", "h": 140, "code": "return h('div',{className:'row'},h(M.FavouriteItem,{name:'David Sarajishvili',amount:'-55.00 ₾'}),h(M.FavouriteItem,{name:'Telasi',amount:'-22.00 ₾'}));"}, {"n": "ContactVertical", "g": "Banking blocks", "s": "Vertical contact for horizontal carousels (Contact_List_Vertical): 56px avatar, name, bank.", "b": [], "p": [["name", ""], ["description", ""], ["avatar", ""], ["starred", ""], ["onClick", ""]], "f": "Content 81:1562", "id": "81:1562", "h": 130, "code": "return h('div',{className:'row'},h(M.ContactVertical,{name:'Nino',description:'Credo'}),h(M.ContactVertical,{name:'Giorgi',description:'TBC',starred:true}));"}, {"n": "News", "g": "Banking blocks", "s": "Story-style news tile (News), 104×136, with an orange ring while unseen.", "b": ["The file uses a photo under a dark gradient; here the image is optional and falls back to gradient-2."], "p": [["title", ""], ["image", ""], ["badge", ""], ["seen", ""], ["onClick", ""]], "f": "Content 59:2845", "id": "59:2845", "h": 160, "code": "return h('div',{className:'row'},h(M.News,{title:'Title',badge:'New'}),h(M.News,{title:'Title',seen:true}));"}, {"n": "Template", "g": "Banking blocks", "s": "Saved payment template tile (Template) on the Background/Primary tint.", "b": [], "p": [["title", ""], ["amount", ""], ["label (count) or icon", ""], ["unread", ""], ["onClick", ""]], "f": "Content 99:2094", "id": "99:2094", "h": 150, "code": "return h('div',{className:'row'},h(M.Template,{title:'Long title here',amount:'267.00₾',label:'12',unread:true}),h(M.Template,{title:'Internet',amount:'45.00₾'}));"}, {"n": "OperationItem", "g": "Banking blocks", "s": "Operation tile in a 3-column grid (Opertion_Item): 114×96 on Secondary/50.", "b": [], "p": [["icon", ""], ["label", ""], ["badge", ""], ["onClick", ""]], "f": "Content 2785:3128", "id": "2785:3128", "h": 130, "code": "return h('div',{className:'row'},h(M.OperationItem,{icon:'transfer',label:'Long Title goes here'}),h(M.OperationItem,{icon:'card',label:'ბარათის შეკვეთა',badge:'New'}));"}, {"n": "Widget", "g": "Banking blocks", "s": "Home widget card (Widget: Exchange, Orders, Contact, Locations, Personal banker, Loan calculator), 193×184.", "b": ["Background/Additional, radius 16, padding 24; a 12px medium Alpha/500 title over free content."], "p": [["title", ""], ["children", ""]], "f": "Content 110:1802", "id": "110:1802", "h": 220, "code": "return h('div',{className:'row'},h(M.Widget,{title:'მობილბანკის კურსები'},h(M.KeyValue,{label:'USD',value:'2.69',divider:false}),h(M.KeyValue,{label:'EUR',value:'2.91'}),h(M.KeyValue,{label:'GBP',value:'3.40'})));"}, {"n": "ImageUpload", "g": "Banking blocks", "s": "Upload target for documents and photos (Image Upload): default, loading, uploaded.", "b": ["Default: Background/Main with a Secondary/600 outline and a 14px bold Secondary/500 label (the outline is drawn dashed here). The uploaded look is inferred."], "p": [["state", "<code>default | loading | uploaded</code>"], ["label", ""], ["loadingLabel", ""], ["fileName", ""], ["onClick", ""]], "f": "Content 3704:3121", "id": "3704:3121", "h": 240, "code": "return h('div',{className:'col'},h(M.ImageUpload,null),h(M.ImageUpload,{state:'loading'}),h(M.ImageUpload,{state:'uploaded',fileName:'passport.jpg'}));"}, {"n": "Icon", "g": "Foundations", "s": "Custom 24px icon set from the file (Iconography › New Icons, <code>Icon=*</code>). Fill icons drawn in <code>currentColor</code>: set CSS <code>color</code>. Default size 24; components use 20 (buttons, inputs) and 16/12 (badges).", "b": ["name: one of <code>Icon.names</code>; size: px (default 24); color: CSS colour; title: accessible label (otherwise decorative)."], "p": [], "f": "Foundations page of the MyCredo Design System file", "id": "", "h": 140, "code": "return h('div', { className: 'row', style: { color: 'var(--gray-900)' } }, M.Icon.names.map(function (n) {\n      return h('div', { key: n, title: n, style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, width: 72, fontSize: 10, color: 'var(--alpha-500)' } }, h(M.Icon, { name: n, size: 24, color: 'var(--gray-900)' }), n);\n    }));"}], "colors": [{"n": "primary-50", "v": {"light": "#fff7f6", "dark": "#260f0c"}, "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."}, {"n": "primary-100", "v": {"light": "#ffefed", "dark": "#3f1914"}, "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."}, {"n": "primary-200", "v": {"light": "#fee0dc", "dark": "#58221c"}, "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."}, {"n": "primary-300", "v": {"light": "#fed0ca", "dark": "#712c24"}, "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."}, {"n": "primary-400", "v": {"light": "#fdb0a7", "dark": "#a44034"}, "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."}, {"n": "primary-500", "v": "#fc6250", "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."}, {"n": "primary-600", "v": {"light": "#e35848", "dark": "#fc7262"}, "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."}, {"n": "primary-700", "v": {"light": "#ca4e40", "dark": "#fd8173"}, "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."}, {"n": "primary-800", "v": {"light": "#973b30", "dark": "#fda196"}, "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."}, {"n": "primary-900", "v": {"light": "#652720", "dark": "#fec0b9"}, "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."}, {"n": "secondary-50", "v": {"light": "#f4f8f9", "dark": "#06161d"}, "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."}, {"n": "secondary-100", "v": {"light": "#e8f0f4", "dark": "#09212c"}, "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."}, {"n": "secondary-200", "v": {"light": "#d2e2e9", "dark": "#0c2c3a"}, "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."}, {"n": "secondary-300", "v": {"light": "#bbd3de", "dark": "#0f3749"}, "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."}, {"n": "secondary-400", "v": {"light": "#8eb6c8", "dark": "#154d66"}, "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."}, {"n": "secondary-500", "v": "#1e6e91", "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."}, {"n": "secondary-600", "v": {"light": "#1b6382", "dark": "#357d9c"}, "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."}, {"n": "secondary-700", "v": {"light": "#185874", "dark": "#4b8ba7"}, "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."}, {"n": "secondary-800", "v": {"light": "#124257", "dark": "#78a8bd"}, "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."}, {"n": "secondary-900", "v": {"light": "#0c2c3a", "dark": "#a5c5d3"}, "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."}, {"n": "bg-main", "v": {"light": "#f6f9fb", "dark": "#030b0e"}, "u": "Page background (app canvas) and empty input fill."}, {"n": "bg-additional", "v": {"light": "#ffffff", "dark": "#051115"}, "u": "Cards, sheets, tab bar and typing-state inputs."}, {"n": "bg-primary", "v": "#fc62501a", "u": "10% brand orange tint."}, {"n": "bg-secondary", "v": "#1e6e911a", "u": "10% brand blue tint: checked radio box, selected surfaces."}, {"n": "bg-positive", "v": "#80cb7b1a", "u": "Success badge / pill fill."}, {"n": "bg-informative", "v": "#32ade61a", "u": "Info badge fill."}, {"n": "bg-notice", "v": "#ffb9001a", "u": "Warning badge fill."}, {"n": "bg-negative", "v": "#e53e331a", "u": "Error input and badge fill."}, {"n": "gray-00", "v": {"light": "#ffffff", "dark": "#000000"}, "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."}, {"n": "gray-100", "v": {"light": "#e6e6e6", "dark": "#333333"}, "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."}, {"n": "gray-200", "v": {"light": "#cccccc", "dark": "#4d4d4d"}, "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."}, {"n": "gray-300", "v": {"light": "#b3b3b3", "dark": "#666666"}, "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."}, {"n": "gray-400", "v": {"light": "#999999", "dark": "#808080"}, "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."}, {"n": "gray-500", "v": {"light": "#808080", "dark": "#999999"}, "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."}, {"n": "gray-600", "v": {"light": "#666666", "dark": "#b3b3b3"}, "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."}, {"n": "gray-700", "v": {"light": "#4d4d4d", "dark": "#cccccc"}, "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."}, {"n": "gray-800", "v": {"light": "#333333", "dark": "#e6e6e6"}, "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."}, {"n": "gray-900", "v": {"light": "#000000", "dark": "#ffffffe0"}, "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."}, {"n": "alpha-50", "v": {"light": "#0000000a", "dark": "#ffffff0a"}, "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."}, {"n": "alpha-100", "v": {"light": "#00000014", "dark": "#ffffff14"}, "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."}, {"n": "alpha-200", "v": {"light": "#00000029", "dark": "#ffffff29"}, "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."}, {"n": "alpha-300", "v": {"light": "#0000004d", "dark": "#ffffff4d"}, "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."}, {"n": "alpha-400", "v": {"light": "#00000066", "dark": "#ffffff66"}, "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."}, {"n": "alpha-500", "v": {"light": "#00000080", "dark": "#ffffff80"}, "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."}, {"n": "alpha-600", "v": {"light": "#00000099", "dark": "#ffffff99"}, "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."}, {"n": "alpha-700", "v": {"light": "#000000b2", "dark": "#ffffffb2"}, "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."}, {"n": "alpha-800", "v": {"light": "#000000cc", "dark": "#ffffffcc"}, "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."}, {"n": "alpha-900", "v": {"light": "#000000e5", "dark": "#ffffffe5"}, "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."}, {"n": "white", "v": "#ffffff", "u": "Theme · Base/White. White/black base with alpha; inverts per mode for overlays."}, {"n": "white-a0", "v": {"light": "#ffffff00", "dark": "#00000000"}, "u": "Theme · Base/White/Alpha - 0%. White/black base with alpha; inverts per mode for overlays."}, {"n": "white-a4", "v": {"light": "#ffffff0a", "dark": "#0000000a"}, "u": "Theme · Base/White/Alpha - 4%. White/black base with alpha; inverts per mode for overlays."}, {"n": "white-a8", "v": {"light": "#ffffff14", "dark": "#00000014"}, "u": "Theme · Base/White/Alpha - 8%. White/black base with alpha; inverts per mode for overlays."}, {"n": "white-a64", "v": {"light": "#ffffffa3", "dark": "#000000a3"}, "u": "Theme · Base/White/Alpha - 64%. White/black base with alpha; inverts per mode for overlays."}, {"n": "white-a96", "v": {"light": "#fffffff5", "dark": "#000000f5"}, "u": "Theme · Base/White/Alpha - 96%. White/black base with alpha; inverts per mode for overlays."}, {"n": "black", "v": "#000000", "u": "Theme · Base/Black. White/black base with alpha; inverts per mode for overlays."}, {"n": "black-a4", "v": {"light": "#0000000a", "dark": "#ffffff0a"}, "u": "Theme · Base/Black/Alpha - 4%. White/black base with alpha; inverts per mode for overlays."}, {"n": "black-a8", "v": {"light": "#00000014", "dark": "#ffffff14"}, "u": "Theme · Base/Black/Alpha - 8%. White/black base with alpha; inverts per mode for overlays."}, {"n": "black-a64", "v": {"light": "#000000a3", "dark": "#ffffffa3"}, "u": "Theme · Base/Black/Alpha - 64%. White/black base with alpha; inverts per mode for overlays."}, {"n": "positive-50", "v": {"light": "#f9fcf8", "dark": "#131e12"}, "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."}, {"n": "positive-100", "v": {"light": "#f2faf2", "dark": "#20331f"}, "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."}, {"n": "positive-200", "v": {"light": "#f2faf2", "dark": "#2d472b"}, "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."}, {"n": "positive-300", "v": {"light": "#d9efd7", "dark": "#3a5b37"}, "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."}, {"n": "positive-400", "v": {"light": "#bfe5bd", "dark": "#538450"}, "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."}, {"n": "positive-500", "v": "#80cb7b", "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."}, {"n": "positive-600", "v": {"light": "#73b76f", "dark": "#8dd088"}, "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."}, {"n": "positive-700", "v": {"light": "#66a262", "dark": "#99d595"}, "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."}, {"n": "positive-800", "v": {"light": "#4d7a4a", "dark": "#b3e0b0"}, "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."}, {"n": "positive-900", "v": {"light": "#335131", "dark": "#cceaca"}, "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."}, {"n": "informative-50", "v": {"light": "#f5fbfe", "dark": "#071a22"}, "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."}, {"n": "informative-100", "v": {"light": "#eaf7fc", "dark": "#0d2b3a"}, "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."}, {"n": "informative-200", "v": {"light": "#d6effa", "dark": "#123d51"}, "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."}, {"n": "informative-300", "v": {"light": "#c1e6f7", "dark": "#174e68"}, "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."}, {"n": "informative-400", "v": {"light": "#98d6f3", "dark": "#207095"}, "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."}, {"n": "informative-500", "v": "#32ade6", "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."}, {"n": "informative-600", "v": {"light": "#2d9ccf", "dark": "#47b5e8"}, "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."}, {"n": "informative-700", "v": {"light": "#288ab8", "dark": "#5bbdeb"}, "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."}, {"n": "informative-800", "v": {"light": "#1e688a", "dark": "#84cef0"}, "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."}, {"n": "informative-900", "v": {"light": "#14455c", "dark": "#addef5"}, "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."}, {"n": "notice-50", "v": {"light": "#fffbf2", "dark": "#261c00"}, "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."}, {"n": "notice-100", "v": {"light": "#fff8e5", "dark": "#402e00"}, "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."}, {"n": "notice-200", "v": {"light": "#fff1cc", "dark": "#594100"}, "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."}, {"n": "notice-300", "v": {"light": "#ffeab2", "dark": "#735300"}, "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."}, {"n": "notice-400", "v": {"light": "#ffdc80", "dark": "#a67800"}, "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."}, {"n": "notice-500", "v": "#ffb900", "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."}, {"n": "notice-600", "v": {"light": "#e5a600", "dark": "#ffc01a"}, "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."}, {"n": "notice-700", "v": {"light": "#cc9400", "dark": "#ffc733"}, "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."}, {"n": "notice-800", "v": {"light": "#996f00", "dark": "#ffd566"}, "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."}, {"n": "notice-900", "v": {"light": "#664a00", "dark": "#ffe399"}, "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."}, {"n": "negative-50", "v": {"light": "#fff6f5", "dark": "#260a09"}, "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."}, {"n": "negative-100", "v": {"light": "#ffeceb", "dark": "#40110e"}, "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."}, {"n": "negative-200", "v": {"light": "#ffdad7", "dark": "#591814"}, "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."}, {"n": "negative-300", "v": {"light": "#ffc7c4", "dark": "#731f1a"}, "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."}, {"n": "negative-400", "v": {"light": "#ffa29c", "dark": "#a62d25"}, "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."}, {"n": "negative-500", "v": "#ff4539", "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."}, {"n": "negative-600", "v": {"light": "#e53e33", "dark": "#ff584d"}, "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."}, {"n": "negative-700", "v": {"light": "#cc372e", "dark": "#ff6a61"}, "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."}, {"n": "negative-800", "v": {"light": "#992922", "dark": "#ff8f88"}, "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."}, {"n": "negative-900", "v": {"light": "#661c17", "dark": "#ffb5b0"}, "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."}, {"n": "p-white-100", "v": "#ffffff", "u": "Primitive White/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-white-96", "v": "#fffffff5", "u": "Primitive White/96 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-white-80", "v": "#ffffffcc", "u": "Primitive White/80 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-white-64", "v": "#ffffffa3", "u": "Primitive White/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-white-48", "v": "#ffffff7a", "u": "Primitive White/48 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-white-32", "v": "#ffffff52", "u": "Primitive White/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-white-16", "v": "#ffffff29", "u": "Primitive White/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-white-08", "v": "#ffffff14", "u": "Primitive White/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-white-04", "v": "#ffffff0a", "u": "Primitive White/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-white-00", "v": "#ffffff00", "u": "Primitive White/00 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-black-100", "v": "#000000", "u": "Primitive Black/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-black-96", "v": "#000000f5", "u": "Primitive Black/96 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-black-80", "v": "#000000cc", "u": "Primitive Black/80 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-black-64", "v": "#000000a3", "u": "Primitive Black/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-black-48", "v": "#0000007a", "u": "Primitive Black/48 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-black-32", "v": "#00000052", "u": "Primitive Black/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-black-16", "v": "#00000029", "u": "Primitive Black/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-black-08", "v": "#00000014", "u": "Primitive Black/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-black-04", "v": "#0000000a", "u": "Primitive Black/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-black-00", "v": "#00000000", "u": "Primitive Black/00 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-50", "v": "#fffbfa", "u": "Primitive Orange/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-100", "v": "#ffe9e6", "u": "Primitive Orange/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-200", "v": "#fed2cd", "u": "Primitive Orange/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-300", "v": "#feaea4", "u": "Primitive Orange/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-400", "v": "#fd8173", "u": "Primitive Orange/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-500", "v": "#fc6250", "u": "Primitive Orange/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-600", "v": "#d44511", "u": "Primitive Orange/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-700", "v": "#9d320b", "u": "Primitive Orange/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-800", "v": "#6e2308", "u": "Primitive Orange/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-900", "v": "#3e1404", "u": "Primitive Orange/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-04", "v": "#fc62500a", "u": "Primitive Orange/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-08", "v": "#fc625014", "u": "Primitive Orange/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-16", "v": "#fc625029", "u": "Primitive Orange/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-32", "v": "#fc625052", "u": "Primitive Orange/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-orange-48", "v": "#fc62507a", "u": "Primitive Orange/48 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-50", "v": "#f7fbfd", "u": "Primitive Blue/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-100", "v": "#e7f3f9", "u": "Primitive Blue/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-200", "v": "#b5dbed", "u": "Primitive Blue/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-300", "v": "#90c9e4", "u": "Primitive Blue/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-400", "v": "#67b5da", "u": "Primitive Blue/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-500", "v": "#469bc3", "u": "Primitive Blue/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-600", "v": "#2587b1", "u": "Primitive Blue/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-700", "v": "#1e6e91", "u": "Primitive Blue/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-800", "v": "#154d65", "u": "Primitive Blue/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-900", "v": "#0e3344", "u": "Primitive Blue/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-04", "v": "#469bc30a", "u": "Primitive Blue/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-08", "v": "#469bc314", "u": "Primitive Blue/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-16", "v": "#469bc329", "u": "Primitive Blue/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-32", "v": "#469bc352", "u": "Primitive Blue/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-blue-64", "v": "#469bc3a3", "u": "Primitive Blue/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-50", "v": "#f8fcf8", "u": "Primitive Green/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-100", "v": "#e3f3e2", "u": "Primitive Green/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-200", "v": "#bfe5bd", "u": "Primitive Green/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-300", "v": "#a3daa0", "u": "Primitive Green/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-400", "v": "#80cb7b", "u": "Primitive Green/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-500", "v": "#60bf5a", "u": "Primitive Green/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-600", "v": "#479442", "u": "Primitive Green/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-700", "v": "#31762d", "u": "Primitive Green/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-800", "v": "#255922", "u": "Primitive Green/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-900", "v": "#193b17", "u": "Primitive Green/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-04", "v": "#60bf5a0a", "u": "Primitive Green/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-08", "v": "#60bf5a14", "u": "Primitive Green/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-16", "v": "#60bf5a29", "u": "Primitive Green/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-32", "v": "#60bf5a52", "u": "Primitive Green/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-green-64", "v": "#60bf5aa3", "u": "Primitive Green/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-50", "v": "#fefcf5", "u": "Primitive Yellow/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-100", "v": "#fdf4d9", "u": "Primitive Yellow/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-200", "v": "#fae7ae", "u": "Primitive Yellow/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-300", "v": "#f7d87e", "u": "Primitive Yellow/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-400", "v": "#fac947", "u": "Primitive Yellow/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-500", "v": "#ffb900", "u": "Primitive Yellow/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-600", "v": "#c69106", "u": "Primitive Yellow/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-700", "v": "#9b7208", "u": "Primitive Yellow/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-800", "v": "#705206", "u": "Primitive Yellow/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-900", "v": "#493604", "u": "Primitive Yellow/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-04", "v": "#ffb9000a", "u": "Primitive Yellow/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-08", "v": "#ffb90014", "u": "Primitive Yellow/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-16", "v": "#ffb90029", "u": "Primitive Yellow/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-32", "v": "#ffb90052", "u": "Primitive Yellow/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-yellow-64", "v": "#ffb900a3", "u": "Primitive Yellow/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-50", "v": "#f6fbfe", "u": "Primitive Cyan/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-100", "v": "#daf0fb", "u": "Primitive Cyan/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-200", "v": "#b2e0f6", "u": "Primitive Cyan/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-300", "v": "#84cef0", "u": "Primitive Cyan/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-400", "v": "#60bfec", "u": "Primitive Cyan/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-500", "v": "#32ade6", "u": "Primitive Cyan/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-600", "v": "#1890c8", "u": "Primitive Cyan/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-700", "v": "#136f9b", "u": "Primitive Cyan/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-800", "v": "#0d4e6d", "u": "Primitive Cyan/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-900", "v": "#082e40", "u": "Primitive Cyan/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-04", "v": "#32ade60a", "u": "Primitive Cyan/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-08", "v": "#32ade614", "u": "Primitive Cyan/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-16", "v": "#32ade629", "u": "Primitive Cyan/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-32", "v": "#32ade652", "u": "Primitive Cyan/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-cyan-63", "v": "#32ade6a3", "u": "Primitive Cyan/63 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-50", "v": "#fff6f5", "u": "Primitive Red/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-100", "v": "#fed9d7", "u": "Primitive Red/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-200", "v": "#fdaaa5", "u": "Primitive Red/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-300", "v": "#fc7b73", "u": "Primitive Red/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-400", "v": "#fb483d", "u": "Primitive Red/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-500", "v": "#ee1e11", "u": "Primitive Red/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-600", "v": "#c8190e", "u": "Primitive Red/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-700", "v": "#98130b", "u": "Primitive Red/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-800", "v": "#720e08", "u": "Primitive Red/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-900", "v": "#470905", "u": "Primitive Red/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-04", "v": "#ee1e110a", "u": "Primitive Red/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-08", "v": "#ee1e1114", "u": "Primitive Red/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-16", "v": "#ee1e1129", "u": "Primitive Red/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-32", "v": "#ee1e1152", "u": "Primitive Red/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-red-64", "v": "#ee1e11a3", "u": "Primitive Red/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-50", "v": "#fcfcfd", "u": "Primitive Grey/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-100", "v": "#e5e6e7", "u": "Primitive Grey/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-200", "v": "#cbcccd", "u": "Primitive Grey/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-300", "v": "#b1b3b4", "u": "Primitive Grey/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-400", "v": "#979a9b", "u": "Primitive Grey/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-500", "v": "#7d8082", "u": "Primitive Grey/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-600", "v": "#646768", "u": "Primitive Grey/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-700", "v": "#4b4d4e", "u": "Primitive Grey/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-800", "v": "#323334", "u": "Primitive Grey/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-900", "v": "#1e1f1f", "u": "Primitive Grey/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-04", "v": "#7d80820a", "u": "Primitive Grey/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-08", "v": "#7d808214", "u": "Primitive Grey/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-16", "v": "#7d808229", "u": "Primitive Grey/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-32", "v": "#7d808252", "u": "Primitive Grey/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-grey-64", "v": "#7d8082a3", "u": "Primitive Grey/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-redtransparent-2", "v": "#ee1e110d", "u": "Primitive Redtransparent/2 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-redtransparent-100", "v": "#ee1e111a", "u": "Primitive Redtransparent/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-redtransparent-200", "v": "#ee1e1133", "u": "Primitive Redtransparent/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-redtransparent-300", "v": "#ee1e114d", "u": "Primitive Redtransparent/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-redtransparent-400", "v": "#ee1e1166", "u": "Primitive Redtransparent/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-redtransparent-500", "v": "#ee1e1180", "u": "Primitive Redtransparent/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-redtransparent-600", "v": "#ee1e1199", "u": "Primitive Redtransparent/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-redtransparent-700", "v": "#ee1e11b2", "u": "Primitive Redtransparent/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-redtransparent-800", "v": "#ee1e11cc", "u": "Primitive Redtransparent/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}, {"n": "p-redtransparent-900", "v": "#ee1e11e5", "u": "Primitive Redtransparent/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."}], "type": [{"g": "Headline", "fam": "sans", "name": "headline-1", "fontSize": "48px", "lineHeight": "58px", "fontWeight": 700, "letterSpacing": "0", "usage": "Headline/Headline1 — amount entry (0.00₾)."}, {"g": "Headline", "fam": "sans", "name": "headline-2", "fontSize": "36px", "lineHeight": "42px", "fontWeight": 700, "letterSpacing": "0"}, {"g": "Headline", "fam": "sans", "name": "headline-3", "fontSize": "32px", "lineHeight": "40px", "fontWeight": 700, "letterSpacing": "0"}, {"g": "Headline", "fam": "sans", "name": "headline-4", "fontSize": "24px", "lineHeight": "30px", "fontWeight": 700, "letterSpacing": "0", "usage": "Screen titles (ავტორიზაცია)."}, {"g": "Headline", "fam": "sans", "name": "headline-5", "fontSize": "20px", "lineHeight": "24px", "fontWeight": 700, "letterSpacing": "0", "usage": "Large navigation bar title, result titles."}, {"g": "Headline", "fam": "sans", "name": "headline-6", "fontSize": "16px", "lineHeight": "20px", "fontWeight": 700, "letterSpacing": "0", "usage": "Username, contact names."}, {"g": "Subtitle", "fam": "sans", "name": "subtitle-1", "fontSize": "16px", "lineHeight": "20px", "fontWeight": 500, "letterSpacing": "0", "usage": "Page navigation title, badge-feedback medium."}, {"g": "Subtitle", "fam": "sans", "name": "subtitle-2", "fontSize": "14px", "lineHeight": "20px", "fontWeight": 500, "letterSpacing": "0", "usage": "Badge large label, amounts in lists."}, {"g": "Subtitle", "fam": "sans", "name": "subtitle-3", "fontSize": "12px", "lineHeight": "16px", "fontWeight": 500, "letterSpacing": "0", "usage": "Floating input label, small badge."}, {"g": "Subtitle", "fam": "sans", "name": "subtitle-4", "fontSize": "10px", "lineHeight": "14px", "fontWeight": 500, "letterSpacing": "0", "usage": "Tab bar label."}, {"g": "Body", "fam": "sans", "name": "body-1", "fontSize": "16px", "lineHeight": "20px", "fontWeight": 400, "letterSpacing": "0.02em", "usage": "Body/Body1 — input value and placeholder. Body1 - Underline adds text-decoration: underline."}, {"g": "Body", "fam": "sans", "name": "body-2", "fontSize": "14px", "lineHeight": "20px", "fontWeight": 400, "letterSpacing": "0.02em", "usage": "Body/Body2 — list titles, checkbox labels, inline feedback. \"Body 2 - Underline\" is 14/18 underlined."}, {"g": "Body", "fam": "sans", "name": "body-3", "fontSize": "12px", "lineHeight": "16px", "fontWeight": 400, "letterSpacing": "0.02em", "usage": "Body/Body3 — helper text, descriptions, timestamps. Underline variant exists."}, {"g": "Body", "fam": "sans", "name": "body-4", "fontSize": "10px", "lineHeight": "16px", "fontWeight": 400, "letterSpacing": "0.02em", "usage": "Body/Body4 — set in Inter in the file. Underline variant exists.", "family": "inter"}, {"g": "Button", "fam": "sans", "name": "button-1", "fontSize": "16px", "lineHeight": "20px", "fontWeight": 700, "letterSpacing": "0", "usage": "Button/Button 1 — large & medium buttons. \"Button 1 - CAPS\" = same, text-transform: uppercase."}, {"g": "Button", "fam": "sans", "name": "button-2", "fontSize": "14px", "lineHeight": "18px", "fontWeight": 700, "letterSpacing": "0", "usage": "Button/Button 2 — small buttons. \"Button 2 - CAPS\" = uppercase."}, {"g": "Overline", "fam": "sans", "name": "overline-1", "fontSize": "14px", "lineHeight": "16px", "fontWeight": 500, "letterSpacing": "0", "usage": "Overline/Overline1 — uppercase section labels."}, {"g": "Overline", "fam": "sans", "name": "overline-2", "fontSize": "12px", "lineHeight": "16px", "fontWeight": 500, "letterSpacing": "0", "usage": "Uppercase."}, {"g": "Overline", "fam": "sans", "name": "overline-3", "fontSize": "10px", "lineHeight": "14px", "fontWeight": 500, "letterSpacing": "0", "usage": "Uppercase."}], "space": [{"name": "space-2", "value": "2px", "usage": "Digits/Spacing/2. "}, {"name": "space-4", "value": "4px", "usage": "Digits/Spacing/4. Label↔value gap inside inputs."}, {"name": "space-8", "value": "8px", "usage": "Digits/Spacing/8. Icon↔label gap, badge padding."}, {"name": "space-12", "value": "12px", "usage": "Digits/Spacing/12. List row gap (avatar↔text)."}, {"name": "space-16", "value": "16px", "usage": "Digits/Spacing/16. Default gap between buttons/controls; card padding."}, {"name": "space-20", "value": "20px", "usage": "Digits/Spacing/20. "}, {"name": "space-24", "value": "24px", "usage": "Digits/Spacing/24. Screen side margin (390 frame → 342 content)."}, {"name": "space-28", "value": "28px", "usage": "Digits/Spacing/28. "}, {"name": "space-32", "value": "32px", "usage": "Digits/Spacing/32. "}, {"name": "space-36", "value": "36px", "usage": "Digits/Spacing/36. "}, {"name": "space-40", "value": "40px", "usage": "Digits/Spacing/40. "}, {"name": "space-44", "value": "44px", "usage": "Digits/Spacing/44. "}, {"name": "space-48", "value": "48px", "usage": "Digits/Spacing/48. "}, {"name": "space-52", "value": "52px", "usage": "Digits/Spacing/52. "}, {"name": "space-56", "value": "56px", "usage": "Digits/Spacing/56. "}, {"name": "space-60", "value": "60px", "usage": "Digits/Spacing/60. "}, {"name": "space-64", "value": "64px", "usage": "Digits/Spacing/64. "}], "radius": [{"name": "radius-xs", "value": "4px", "usage": "Digits/Radius/xs."}, {"name": "radius-sm", "value": "8px", "usage": "Digits/Radius/sm."}, {"name": "radius-md", "value": "12px", "usage": "Digits/Radius/md."}, {"name": "radius-lg", "value": "16px", "usage": "Digits/Radius/lg — inputs, OTP cells, radio boxes, inline feedback, cards."}, {"name": "radius-xl", "value": "24px", "usage": "Digits/Radius/xl — sheets, large cards."}, {"name": "radius-button", "value": "32px", "usage": "Buttons and badges use a 32px corner in the file (fully rounded at 56/48/40px heights). Not a variable in Figma."}, {"name": "radius-control", "value": "6px", "usage": "Checkbox box corner (literal in the file)."}, {"name": "radius-full", "value": "999px", "usage": "Switch, radio, tab group, avatars."}], "shadow": [{"name": "shadow-xs", "value": "0px 1px 4px 0px rgba(0, 0, 0, 0.08), 0px 1px 0px 0px rgba(0, 0, 0, 0.04)", "usage": "Shadow/XS (Shadow/S is identical in the file)."}, {"name": "shadow-m", "value": "0px 6px 12px 0px rgba(0, 0, 0, 0.08)", "usage": "Shadow/M — also carries a 32px background blur in Figma (backdrop-filter: blur(32px))."}, {"name": "shadow-l", "value": "0px 8px 24px 0px rgba(0, 0, 0, 0.08)", "usage": "Shadow/L — raised cards, sheets."}, {"name": "shadow-xl", "value": "0px 12px 36px 0px rgba(0, 0, 0, 0.08)", "usage": "Shadow/XL — modals."}, {"name": "shadow-dropdown", "value": "0px 8px 12px 0px rgba(0, 0, 0, 0.16), 0px 0px 4px 0px rgba(0, 0, 0, 0.08), 0px 1px 0px 0px rgba(0, 0, 0, 0.08), 0px 0px 0px 1px rgba(0, 0, 0, 0.1)", "usage": "Dropdown — menus and popovers."}, {"name": "shadow-focus", "value": "0px 0px 0px 3px #b4dfff", "usage": "Focus — 3px focus ring."}], "grad": [{"name": "gradient-1", "value": "linear-gradient(223deg, #1e6e91 -142%, #fc6250 108%)", "usage": "Gradient/1 — the brand blue→orange gradient. Primary button default fill (and primary circle button)."}, {"name": "gradient-5", "value": "linear-gradient(59deg, #1e6e91 -25%, #fc6250 82%)", "usage": "Gradient/5 — primary button hover."}, {"name": "gradient-4", "value": "linear-gradient(190deg, #1e6e91 -139%, #fc6250 216%)", "usage": "Gradient/4 = cardbg2 — brand gradient for cards and banners."}, {"name": "gradient-2", "value": "linear-gradient(135deg, #293d4d -8%, #171c1e 55%, #41231d 134%)", "usage": "Gradient/2 = cardbg1 — dark premium card (navy → near-black → brown)."}, {"name": "gradient-3", "value": "linear-gradient(193deg, #72b6d6 -47%, #ceb08e 114%)", "usage": "Gradient/3 — light blue → sand."}, {"name": "gradient-card-3", "value": "linear-gradient(193deg, #72b6d6 -47%, #997e7e 114%)", "usage": "Cardbg3 — light blue → dusty rose card."}], "gradNote": "Figma paint styles (Gradient/*, cardbg*). Dark variants of cardbg add a black overlay (cardbg1 30%, cardbg2 30%, cardbg3 20%); light cardbg1 adds 10% white. Primary button press = gradient-1 + 30% black.", "figma": "https://www.figma.com/design/KSpgw3lkwI4IWydslkGfiG/MyCredo-Design-System?node-id=20-5648"}
+{
+ "comps": [
+  {
+   "n": "Button",
+   "g": "Actions",
+   "s": "Pill button in four styles — primary (brand gradient), secondary, destructive and text — and three sizes (56 / 48 / 40px).",
+   "b": [
+    "Use one primary per screen for the main action (e.g. შესვლა, გაგრძელება); secondary for the alternative; destructive for delete/cancel-product; text for inline links like “დაგავიწყდა მონაცემები?”. Full-width primary buttons sit 24px from the screen edge (342px wide in the 390 frame). Hover = Gradient/5, press = Gradient/1 + Alpha/300 overlay, disabled = Alpha/100 with white label (low contrast in the source — keep it for disabled only)."
+   ],
+   "p": [
+    [
+     "variant",
+     "`primary | secondary | destructive | text`"
+    ],
+    [
+     "size",
+     "`large | medium | small`"
+    ],
+    [
+     "iconStart / iconEnd (icon name or node)",
+     ""
+    ],
+    [
+     "fullWidth",
+     ""
+    ],
+    [
+     "disabled",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Button page of the MyCredo Design System file",
+   "id": "29:135",
+   "h": 200,
+   "code": "return h('div', null,\n      h('div', { className: 'row' }, h(M.Button, null, 'შესვლა'), h(M.Button, { variant: 'secondary' }, 'გაუქმება'), h(M.Button, { variant: 'destructive' }, 'წაშლა'), h(M.Button, { variant: 'text' }, 'რეგისტრაცია')),\n      h('div', { className: 'row' }, h(M.Button, { size: 'medium', iconStart: 'transfer' }, 'გადარიცხვა'), h(M.Button, { size: 'small', variant: 'secondary', iconEnd: 'chevron-right' }, 'ყველა'), h(M.Button, { disabled: true }, 'Disabled'), h(M.Button, { variant: 'secondary', disabled: true }, 'Disabled')));"
+  },
+  {
+   "n": "IconButton",
+   "g": "Actions",
+   "s": "Circle icon button (Button_Primary_circle, Button_Secondary_Circle) at 56 / 48 / 40px.",
+   "b": [
+    "Secondary circle buttons are the standard header actions in navigation bars (48px in large/home bars, 40px in the transfer bar). Always pass `label` for screen readers."
+   ],
+   "p": [
+    [
+     "icon",
+     ""
+    ],
+    [
+     "label (required)",
+     ""
+    ],
+    [
+     "variant",
+     "`primary | secondary`"
+    ],
+    [
+     "size",
+     "`large | medium | small`"
+    ],
+    [
+     "disabled",
+     ""
+    ]
+   ],
+   "f": "Button page of the MyCredo Design System file",
+   "id": "29:423",
+   "h": 96,
+   "code": "return h('div', { className: 'row' }, h(M.IconButton, { variant: 'primary', icon: 'add', label: 'Add' }), h(M.IconButton, { icon: 'notification', label: 'Notifications' }), h(M.IconButton, { size: 'medium', icon: 'search', label: 'Search' }), h(M.IconButton, { size: 'small', icon: 'close', label: 'Close' }), h(M.IconButton, { disabled: true, icon: 'more', label: 'More' }));"
+  },
+  {
+   "n": "FilterChip",
+   "g": "Actions",
+   "s": "Outlined filter pill that opens a dropdown (Filter).",
+   "b": [
+    "Height 40, 1px Grayscale/100 border on Background/Additional; hover Black/Alpha 4% + Grayscale/200. Active is drawn here as Secondary/500 on Background/Secondary (the Active variant's fill was not read)."
+   ],
+   "p": [
+    [
+     "iconStart",
+     ""
+    ],
+    [
+     "iconEnd (default chevron-down)",
+     ""
+    ],
+    [
+     "active",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Dropdown & Filters 10603:918",
+   "id": "10603:918",
+   "h": 70,
+   "code": "return h('div',{className:'row'},h(M.FilterChip,{iconStart:'clock'},'დროპდაუნ'),h(M.FilterChip,{active:true},'ბარათები'));"
+  },
+  {
+   "n": "NewOperationButton",
+   "g": "Actions",
+   "s": "Dashed-style \"add new\" row (New_operation_button) on Secondary/50.",
+   "b": [],
+   "p": [
+    [
+     "children",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 163:4795",
+   "id": "163:4795",
+   "h": 70,
+   "code": "return h('div',{className:'col'},h(M.NewOperationButton,null,'გადარიცხე ახალ მიმღებთან'));"
+  },
+  {
+   "n": "SmallList",
+   "g": "Actions",
+   "s": "Compact navigation row (Small list) on Background/Additional.",
+   "b": [],
+   "p": [
+    [
+     "children",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 370:649",
+   "id": "370:649",
+   "h": 70,
+   "code": "return h('div',{className:'col'},h(M.SmallList,null,'სესხის საწყისი თანხა'));"
+  },
+  {
+   "n": "InputField",
+   "g": "Inputs",
+   "s": "Text input with a floating label (Input_field), and a multiline variant (Text_Field).",
+   "b": [
+    "States follow the file: default (Background/Main fill, label Alpha/600), typing (Background/Additional + 1px Secondary/500 border, label floats to 12px Alpha/300), filled (Alpha/50), error (Background/System/Negative fill, helper in Negative/500), disabled (Alpha/50, label Alpha/200). Height 64, radius 16, 24px side padding; helper text 12px sits 4px below. Optional 20px start/end slots for icons (eye toggle, clear, dropdown arrow)."
+   ],
+   "p": [
+    [
+     "label",
+     ""
+    ],
+    [
+     "value / defaultValue / onChange(value)",
+     ""
+    ],
+    [
+     "helper",
+     ""
+    ],
+    [
+     "error (true or message)",
+     ""
+    ],
+    [
+     "disabled",
+     ""
+    ],
+    [
+     "iconStart / iconEnd",
+     ""
+    ],
+    [
+     "type",
+     ""
+    ],
+    [
+     "inputMode",
+     ""
+    ],
+    [
+     "multiline + rows (Text_Field, 164px tall)",
+     ""
+    ]
+   ],
+   "f": "Input page of the MyCredo Design System file",
+   "id": "47:312",
+   "h": 330,
+   "code": "return h('div', { className: 'col card' },\n      h(M.InputField, { label: 'სახელი', helper: 'Informative Text' }),\n      h(M.InputField, { label: 'პაროლი', type: 'password', defaultValue: 'secret12', iconEnd: 'eye-off' }),\n      h(M.InputField, { label: 'პირადი ნომერი', defaultValue: '0100', error: 'Error Text' }),\n      h(M.InputField, { label: 'Disabled', disabled: true }));"
+  },
+  {
+   "n": "OtpInput",
+   "g": "Inputs",
+   "s": "One-time code input: 64×64 cells, radius 16 (OTP_Input).",
+   "b": [
+    "Default cell Background/Main, focused cell Background/Additional with a Secondary/500 border, filled cell Alpha/100 with a 16px medium digit. Focus moves forward on entry and back on Backspace. Use with SMS confirmation; pair with a text button to resend the code."
+   ],
+   "p": [
+    [
+     "length (default 4)",
+     ""
+    ],
+    [
+     "value / defaultValue / onChange(code)",
+     ""
+    ],
+    [
+     "error",
+     ""
+    ],
+    [
+     "disabled",
+     ""
+    ],
+    [
+     "label (aria)",
+     ""
+    ]
+   ],
+   "f": "Input page of the MyCredo Design System file",
+   "id": "77:1829",
+   "h": 100,
+   "code": "return h('div', { className: 'col' }, h(M.OtpInput, { defaultValue: '24' }), h(M.OtpInput, { defaultValue: '1234', error: true }));"
+  },
+  {
+   "n": "AmountInput",
+   "g": "Inputs",
+   "s": "Large amount entry for transfers and payments (Transfer_Amount): 48px bold value with a currency suffix and a 1px underline.",
+   "b": [
+    "Underline Alpha/200, Secondary/500 when focused, Negative/500 on error (the helper turns Negative/500 too). Label and helper are 14px Alpha/400."
+   ],
+   "p": [
+    [
+     "label",
+     ""
+    ],
+    [
+     "value / defaultValue / onChange",
+     ""
+    ],
+    [
+     "currency (default ₾)",
+     ""
+    ],
+    [
+     "helper",
+     ""
+    ],
+    [
+     "error",
+     ""
+    ]
+   ],
+   "f": "Input page of the MyCredo Design System file",
+   "id": "112:1852",
+   "h": 150,
+   "code": "return h('div', { className: 'row' }, h(M.AmountInput, { label: 'თანხა', helper: 'ხელმისაწვდომი: 1,250.00 ₾' }), h(M.AmountInput, { label: 'თანხა', defaultValue: '24.5', helper: 'Additional Text' }), h(M.AmountInput, { label: 'თანხა', defaultValue: '9000', error: 'არასაკმარისი თანხა' }));"
+  },
+  {
+   "n": "Search",
+   "g": "Inputs",
+   "s": "Pill search field (Search), 48px tall on Secondary/50.",
+   "b": [
+    "Hover Secondary/100; placeholder Alpha/300, value Alpha/900; a 20px clear icon appears while typing."
+   ],
+   "p": [
+    [
+     "value / defaultValue / onChange",
+     ""
+    ],
+    [
+     "placeholder",
+     ""
+    ]
+   ],
+   "f": "Search 56:370",
+   "id": "56:370",
+   "h": 80,
+   "code": "return h('div',{className:'col'},h(M.Search,{placeholder:'Search'}),h(M.Search,{defaultValue:'Magti'}));"
+  },
+  {
+   "n": "AccountSelect",
+   "g": "Inputs",
+   "s": "Account picker field (Account_Dropdown, Insurance_Dropdown) on Background/Main.",
+   "b": [],
+   "p": [
+    [
+     "label",
+     ""
+    ],
+    [
+     "value {title,iban,amount,media}",
+     ""
+    ],
+    [
+     "placeholder",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 978:1930",
+   "id": "978:1930",
+   "h": 110,
+   "code": "return h('div',{className:'col'},h(M.AccountSelect,{label:'Title'}),h(M.AccountSelect,{label:'საიდან',value:{title:'MasterCard Standard',iban:'GE68CB*****0005',amount:'573.03 ₾'}}));"
+  },
+  {
+   "n": "DueRow",
+   "g": "Inputs",
+   "s": "Bill row with checkbox and editable amount (Due, Due_Input).",
+   "b": [
+    "Amount pill: Alpha/50, radius 40, 104×40; focused it turns white with a Secondary/500 border."
+   ],
+   "p": [
+    [
+     "title",
+     ""
+    ],
+    [
+     "description",
+     ""
+    ],
+    [
+     "icon",
+     ""
+    ],
+    [
+     "amount",
+     ""
+    ],
+    [
+     "defaultChecked",
+     ""
+    ]
+   ],
+   "f": "Content 975:952, 975:842",
+   "id": "975:952",
+   "h": 90,
+   "code": "return h('div',{style:{maxWidth:492,background:'var(--bg-additional)',paddingTop:12}},h(M.DueRow,{title:'Telasi',description:'ელექტროენერგია',amount:'22.00'}));"
+  },
+  {
+   "n": "Checkbox",
+   "g": "Selection",
+   "s": "20px checkbox with label and optional description (Check_Base, Checkbox).",
+   "b": [
+    "Box radius 6, 2px Grayscale/200 border; hover Secondary/600; checked Secondary/500 fill with a white check; disabled Alpha/100 + Alpha/200; checked-disabled Grayscale/300. Label 14px Grayscale/900, description 12px Alpha/500, 8px from the box."
+   ],
+   "p": [
+    [
+     "label",
+     ""
+    ],
+    [
+     "description",
+     ""
+    ],
+    [
+     "checked / defaultChecked / onChange(bool)",
+     ""
+    ],
+    [
+     "disabled",
+     ""
+    ]
+   ],
+   "f": "Checkbox page of the MyCredo Design System file",
+   "id": "27:708",
+   "h": 120,
+   "code": "return h('div', { className: 'row' }, h(M.Checkbox, { label: 'Label', description: 'Description' }), h(M.Checkbox, { label: 'ვეთანხმები პირობებს', defaultChecked: true }), h(M.Checkbox, { label: 'Disabled', disabled: true }), h(M.Checkbox, { label: 'Checked disabled', checked: true, disabled: true }));"
+  },
+  {
+   "n": "Radio",
+   "g": "Selection",
+   "s": "20px radio (Radio_Base, Radio Button) with label and description.",
+   "b": [
+    "2px Grayscale/200 ring; hover Secondary/600; selected Secondary/500 ring with a 12px Secondary/500 dot; disabled Alpha/100 fill; selected-disabled Grayscale/300."
+   ],
+   "p": [
+    [
+     "name",
+     ""
+    ],
+    [
+     "value",
+     ""
+    ],
+    [
+     "checked",
+     ""
+    ],
+    [
+     "onChange(value)",
+     ""
+    ],
+    [
+     "label",
+     ""
+    ],
+    [
+     "description",
+     ""
+    ],
+    [
+     "disabled. Group state is owned by the consumer",
+     ""
+    ]
+   ],
+   "f": "Radio Button page of the MyCredo Design System file",
+   "id": "27:812",
+   "h": 100,
+   "code": "var s = React.useState('a');\n    return h('div', { className: 'row' }, ['a', 'b'].map(function (v) { return h(M.Radio, { key: v, name: 'r', value: v, checked: s[0] === v, onChange: s[1], label: v === 'a' ? 'ლარი' : 'დოლარი', description: 'Description' }); }), h(M.Radio, { label: 'Disabled', disabled: true }), h(M.Radio, { label: 'Checked disabled', checked: true, disabled: true }));"
+  },
+  {
+   "n": "RadioBox",
+   "g": "Selection",
+   "s": "Selectable card holding a radio (Radio Button box): padding 16, radius 16, 2px border.",
+   "b": [
+    "Unselected: Background/Additional with a Grayscale/100 border (Grayscale/200 on hover). Selected: Background/Secondary tint with a Secondary/500 border. Use for 2–4 mutually exclusive plans, currencies or delivery options."
+   ],
+   "p": [
+    [
+     "same as Radio",
+     ""
+    ]
+   ],
+   "f": "Radio Button page of the MyCredo Design System file",
+   "id": "571:1310",
+   "h": 130,
+   "code": "var s = React.useState('gel');\n    return h('div', { className: 'row' }, [['gel', 'ლარი'], ['usd', 'დოლარი'], ['eur', 'ევრო']].map(function (o) { return h(M.RadioBox, { key: o[0], name: 'cur', value: o[0], checked: s[0] === o[0], onChange: s[1], label: o[1], description: 'ანგარიში' }); }));"
+  },
+  {
+   "n": "Switch",
+   "g": "Selection",
+   "s": "On/off switch, 44×24 (Switch).",
+   "b": [
+    "Off track Alpha/200, on track Secondary/500, 20px knob in Background/Additional. Takes effect immediately — use a checkbox when the choice is submitted with a form."
+   ],
+   "p": [
+    [
+     "checked / defaultChecked / onChange(bool)",
+     ""
+    ],
+    [
+     "label or ariaLabel",
+     ""
+    ],
+    [
+     "disabled",
+     ""
+    ]
+   ],
+   "f": "Checkbox page of the MyCredo Design System file",
+   "id": "1738:23225",
+   "h": 80,
+   "code": "return h('div', { className: 'row' }, h(M.Switch, { label: 'Face ID' }), h(M.Switch, { defaultChecked: true, label: 'შეტყობინებები' }), h(M.Switch, { disabled: true, ariaLabel: 'Disabled' }));"
+  },
+  {
+   "n": "Tabs",
+   "g": "Selection",
+   "s": "Two-option segmented control (Tab_group, Tab).",
+   "b": [
+    "Background/Main track with a Background/Secondary 1px ring, padding 6, fully round; the selected tab is a Background/Additional pill. An 8px Negative/500 dot flags news on a tab."
+   ],
+   "p": [
+    [
+     "items (strings or {label,dot})",
+     ""
+    ],
+    [
+     "value / defaultValue",
+     ""
+    ],
+    [
+     "onChange(index)",
+     ""
+    ]
+   ],
+   "f": "Content 4167:1451",
+   "id": "4167:1451",
+   "h": 80,
+   "code": "return h('div',{className:'col'},h(M.Tabs,{items:['ანგარიშები',{label:'ბარათები',dot:true}]}));"
+  },
+  {
+   "n": "Dropdown",
+   "g": "Selection",
+   "s": "Menu panel (dropDown / simple) of 32px rows (row).",
+   "b": [
+    "Background/Additional, radius 8, padding 12, Dropdown shadow. Rows: 14px medium Grayscale/700, optional checkbox and 24px icons, hover Black/Alpha 4%."
+   ],
+   "p": [
+    [
+     "items (strings or DropdownRow props)",
+     ""
+    ],
+    [
+     "checkable",
+     ""
+    ]
+   ],
+   "f": "Dropdown & Filters 10603:2212, 10606:4008",
+   "id": "10603:2212",
+   "h": 230,
+   "code": "return h('div',{className:'row'},h(M.Dropdown,{checkable:true,items:[{label:'დასახელება',checked:true},{label:'დასახელება'},{label:'დასახელება'},{label:'დასახელება'}]}),h(M.Dropdown,{items:[{label:'Visa',iconStart:'card'},{label:'ანგარიში',iconStart:'bank'},{label:'სხვა',iconStart:'more'}]}));"
+  },
+  {
+   "n": "DropdownRow",
+   "g": "Selection",
+   "s": "One row of a dropdown menu (row).",
+   "b": [],
+   "p": [
+    [
+     "label",
+     ""
+    ],
+    [
+     "iconStart",
+     ""
+    ],
+    [
+     "iconEnd",
+     ""
+    ],
+    [
+     "checkable",
+     ""
+    ],
+    [
+     "checked",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Dropdown & Filters 10606:4008",
+   "id": "10606:4008",
+   "h": 60,
+   "code": "return h('div',{style:{width:288,padding:12,background:'var(--bg-additional)'}},h(M.DropdownRow,{label:'დასახელება',iconStart:'home'}));"
+  },
+  {
+   "n": "Accordion",
+   "g": "Selection",
+   "s": "Expandable section (Accordion Item).",
+   "b": [
+    "1px Grayscale/100 border, radius 8, padding 16; 16px medium title with a chevron; body 16px Grayscale/700."
+   ],
+   "p": [
+    [
+     "title",
+     ""
+    ],
+    [
+     "children",
+     ""
+    ],
+    [
+     "open / defaultOpen",
+     ""
+    ],
+    [
+     "onToggle",
+     ""
+    ]
+   ],
+   "f": "Dropdown & Filters 10625:1445",
+   "id": "10625:1445",
+   "h": 160,
+   "code": "return h('div',{className:'col'},h(M.Accordion,{title:'სათაური'},'ტექსტი'),h(M.Accordion,{title:'სათაური',defaultOpen:true},'აქ უნდა იყოს დიდი ტექსტი'));"
+  },
+  {
+   "n": "CurrencyOption",
+   "g": "Selection",
+   "s": "Currency choice row with radio (Select currency Base).",
+   "b": [
+    "Alpha/50 fill, radius 12, 48px. Flags are not imported: pass `flag`."
+   ],
+   "p": [
+    [
+     "label",
+     ""
+    ],
+    [
+     "amount",
+     ""
+    ],
+    [
+     "flag",
+     ""
+    ],
+    [
+     "selected",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 4924:1359",
+   "id": "4924:1359",
+   "h": 130,
+   "code": "return h('div',{className:'col'},h(M.CurrencyOption,{label:'GEL',amount:'16,600 ₾',selected:true}),h(M.CurrencyOption,{label:'USD',amount:'0 $'}));"
+  },
+  {
+   "n": "SelectableCard",
+   "g": "Selection",
+   "s": "Option card with a radio and detail rows (Top_up_Credit_Card, Insurance).",
+   "b": [
+    "Background/Additional with a Grayscale/100 border, radius 16, padding 16."
+   ],
+   "p": [
+    [
+     "title",
+     ""
+    ],
+    [
+     "amount",
+     ""
+    ],
+    [
+     "rows [[label,value]]",
+     ""
+    ],
+    [
+     "selected",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ],
+    [
+     "children",
+     ""
+    ]
+   ],
+   "f": "Content 4702:1794, 2698:1039",
+   "id": "4702:1794",
+   "h": 220,
+   "code": "return h('div',{className:'col'},h(M.SelectableCard,{title:'Title',amount:'0.00₾',rows:[['Title','Title'],['Title','Title']]}),h(M.SelectableCard,{title:'Title',amount:'120.00₾',selected:true}));"
+  },
+  {
+   "n": "AccountOption",
+   "g": "Selection",
+   "s": "Selectable account/card row for P2P and transfers (P2P transaction).",
+   "b": [
+    "Selected adds a Secondary/500 border on Background/Secondary (inferred). Card art is not imported: pass your own `media`."
+   ],
+   "p": [
+    [
+     "title",
+     ""
+    ],
+    [
+     "iban",
+     ""
+    ],
+    [
+     "amount",
+     ""
+    ],
+    [
+     "starred",
+     ""
+    ],
+    [
+     "media",
+     ""
+    ],
+    [
+     "selected",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 4028:1221",
+   "id": "4028:1221",
+   "h": 180,
+   "code": "return h('div',{className:'col'},h(M.AccountOption,{title:'MasterCard Standard',starred:true,iban:'GE68CB*****0005',amount:'573.03 ₾'}),h(M.AccountOption,{title:'Visa Gold',iban:'GE12CB*****1234',amount:'12.40 ₾',selected:true}));"
+  },
+  {
+   "n": "Badge",
+   "g": "Feedback",
+   "s": "Pill label and filter chip (Badge): large 32px / small 24px, optional 20 / 16px icons.",
+   "b": [
+    "Default Alpha/50 fill with Alpha/900 text; Fill=ON uses Grayscale/800 with Grayscale/00 text (selected filter chip); Stroke=ON adds a 1px Alpha/50 border; disabled text Alpha/300. Pass onClick to render it as a button (filter chips, tab pills)."
+   ],
+   "p": [
+    [
+     "size",
+     "`large | small`"
+    ],
+    [
+     "filled",
+     ""
+    ],
+    [
+     "stroke",
+     ""
+    ],
+    [
+     "iconStart / iconEnd",
+     ""
+    ],
+    [
+     "disabled",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Badge page of the MyCredo Design System file",
+   "id": "48:1850",
+   "h": 110,
+   "code": "return h('div', null,\n      h('div', { className: 'row' }, h(M.Badge, { iconStart: 'hub' }, 'Label'), h(M.Badge, { filled: true }, 'ყველა'), h(M.Badge, { stroke: true }, 'ბარათები'), h(M.Badge, { disabled: true }, 'Disabled')),\n      h('div', { className: 'row' }, h(M.Badge, { size: 'small' }, 'Label'), h(M.Badge, { size: 'small', filled: true }, 'Filled'), h(M.Badge, { size: 'small', stroke: true, iconStart: 'lock' }, 'დაბლოკილი')));"
+  },
+  {
+   "n": "StatusBadge",
+   "g": "Feedback",
+   "s": "Status pill for loans, payments and applications (badge-feedback).",
+   "b": [
+    "Tones map to the 10% system backgrounds with 700 text: positive (Background/System/Positive + Positive/700), informative, warning (Notice), negative, and neutral (Black/Alpha 4% + Grayscale/700). Medium 16px medium text, small 12px."
+   ],
+   "p": [
+    [
+     "tone",
+     "`positive | neutral | informative | warning | negative`"
+    ],
+    [
+     "size",
+     "`medium | small`"
+    ],
+    [
+     "icon (name, node, or false)",
+     ""
+    ]
+   ],
+   "f": "Badge page of the MyCredo Design System file",
+   "id": "10191:716",
+   "h": 110,
+   "code": "return h('div', null,\n      h('div', { className: 'row' }, ['positive', 'neutral', 'informative', 'warning', 'negative'].map(function (t) { return h(M.StatusBadge, { key: t, tone: t }, 'დამტკიცებული'); })),\n      h('div', { className: 'row' }, ['positive', 'warning', 'negative'].map(function (t) { return h(M.StatusBadge, { key: t, tone: t, size: 'small' }, 'დამტკიცებული'); })));"
+  },
+  {
+   "n": "CardStatus",
+   "g": "Feedback",
+   "s": "Tiny card-state tag (Card status): blocked, not active, digital.",
+   "b": [
+    "Blocked is Negative/100 with Negative/600 10px text; the other two are drawn with Notice and Informative tints (their fills were not read)."
+   ],
+   "p": [
+    [
+     "status",
+     "`blocked | inactive | digital`"
+    ],
+    [
+     "children",
+     ""
+    ]
+   ],
+   "f": "Content 3704:1396",
+   "id": "3704:1396",
+   "h": 60,
+   "code": "return h('div',{className:'row'},h(M.CardStatus,{status:'blocked'},'დაბლოკილი'),h(M.CardStatus,{status:'inactive'},'არააქტიური'),h(M.CardStatus,{status:'digital'},'ციფრული'));"
+  },
+  {
+   "n": "InlineFeedback",
+   "g": "Feedback",
+   "s": "Bordered inline message inside a form or screen (Inline Fedback).",
+   "b": [
+    "Padding 16, radius 16, 2px border, 20px icon, 14px text. Info uses Informative/50 fill, Informative/200 border and Informative/800 text; success, warning (Notice) and negative follow the same 50 / 200 / 800 steps (fills read from the file; borders and text assumed to follow the info variant)."
+   ],
+   "p": [
+    [
+     "tone",
+     "`info | success | warning | negative`"
+    ],
+    [
+     "icon",
+     ""
+    ],
+    [
+     "children",
+     ""
+    ]
+   ],
+   "f": "Feedback page of the MyCredo Design System file",
+   "id": "354:1093",
+   "h": 260,
+   "code": "return h('div', { className: 'col' }, ['info', 'success', 'warning', 'negative'].map(function (t) { return h(M.InlineFeedback, { key: t, tone: t }, 'Inline feedback description'); }));"
+  },
+  {
+   "n": "SmallFeedback",
+   "g": "Feedback",
+   "s": "Icon + one line of coloured text (Small Feedback), for hints under a field or a section.",
+   "b": [
+    "Info is Informative/600 with a 24px icon and 14px text, 6px gap; success, warning and error use the 600 step of their system colour."
+   ],
+   "p": [
+    [
+     "tone",
+     "`info | success | warning | error`"
+    ],
+    [
+     "icon",
+     ""
+    ],
+    [
+     "children",
+     ""
+    ]
+   ],
+   "f": "Feedback page of the MyCredo Design System file",
+   "id": "356:1854",
+   "h": 80,
+   "code": "return h('div', { className: 'row' }, ['info', 'success', 'warning', 'error'].map(function (t) { return h(M.SmallFeedback, { key: t, tone: t }, 'Small Feedback'); }));"
+  },
+  {
+   "n": "Alert",
+   "g": "Feedback",
+   "s": "Full-width banner that drops from the top (Alert).",
+   "b": [
+    "Success: Positive/300 fill, Positive/800 text, a 40px Positive/600 icon disc; error and warning follow the same 300 / 600 / 800 steps. Top padding is 80 in the file to clear the status bar."
+   ],
+   "p": [
+    [
+     "tone",
+     "`success | error | warning | info`"
+    ],
+    [
+     "title",
+     ""
+    ],
+    [
+     "children",
+     ""
+    ],
+    [
+     "icon",
+     ""
+    ],
+    [
+     "onClose",
+     ""
+    ]
+   ],
+   "f": "Content 1009:3518",
+   "id": "1009:3518",
+   "h": 340,
+   "code": "return h('div',{style:{maxWidth:390}},['success','error','warning'].map(function(t){return h(M.Alert,{key:t,tone:t,title:'All Done',onClose:function(){}},'Information Text here');}));"
+  },
+  {
+   "n": "Result",
+   "g": "Feedback",
+   "s": "Outcome illustration with title (Result, System_feedback): three nested circles and an icon.",
+   "b": [
+    "144 / 114 / 72px discs in the 50 / 200 / 500 steps of the tone; title 20px bold, text 14px Grayscale/500. Use on success and error screens."
+   ],
+   "p": [
+    [
+     "tone",
+     "`success | error | warning | info`"
+    ],
+    [
+     "title",
+     ""
+    ],
+    [
+     "children",
+     ""
+    ],
+    [
+     "icon",
+     ""
+    ]
+   ],
+   "f": "Feedback 360:83, Content 979:2100",
+   "id": "360:83",
+   "h": 240,
+   "code": "return h('div',{className:'row',style:{gap:40}},h(M.Result,{tone:'success',title:'სათაური'},'ქვეტექსტი'),h(M.Result,{tone:'error',title:'შეცდომა'},'ქვეტექსტი'));"
+  },
+  {
+   "n": "Tooltip",
+   "g": "Feedback",
+   "s": "Dark tooltip bubble (Tooltip) with a 10×6 pointer.",
+   "b": [
+    "Alpha/700 fill, white 12px text, padding 8/16, radius 12. Placement only draws the pointer; positioning is up to the consumer."
+   ],
+   "p": [
+    [
+     "placement",
+     "`top | bottom | left | right | none`"
+    ],
+    [
+     "children",
+     ""
+    ]
+   ],
+   "f": "Tooltip 3753:1493",
+   "id": "3753:1493",
+   "h": 80,
+   "code": "return h('div',{className:'row'},h(M.Tooltip,{placement:'top'},'Tooltip top'),h(M.Tooltip,{placement:'bottom'},'Tooltip bottom'),h(M.Tooltip,{placement:'left'},'Left'),h(M.Tooltip,{placement:'none'},'Tooltip centre'));"
+  },
+  {
+   "n": "ProgressBar",
+   "g": "Feedback",
+   "s": "3px step progress line (Progress Bar) under the page navigation bar.",
+   "b": [
+    "Track Alpha/50, fill Positive/500. Steps come in quarters in the file (1/4 … 4/4)."
+   ],
+   "p": [
+    [
+     "value (0–1)",
+     ""
+    ]
+   ],
+   "f": "Progress 50:1350",
+   "id": "50:1350",
+   "h": 60,
+   "code": "return h('div',{className:'col'},h(M.ProgressBar,{value:.25}),h(M.ProgressBar,{value:.75}));"
+  },
+  {
+   "n": "CarouselDots",
+   "g": "Feedback",
+   "s": "Pager dots for carousels (Carousel dots): 8px dots, 4px apart.",
+   "b": [
+    "Inactive Secondary/50, active filled with the brand gradient."
+   ],
+   "p": [
+    [
+     "count",
+     ""
+    ],
+    [
+     "index",
+     ""
+    ]
+   ],
+   "f": "Slider carousel 375:699",
+   "id": "375:699",
+   "h": 50,
+   "code": "return h('div',{className:'row'},h(M.CarouselDots,{index:0}),h(M.CarouselDots,{index:1}),h(M.CarouselDots,{index:2,count:4}));"
+  },
+  {
+   "n": "EmptyState",
+   "g": "Feedback",
+   "s": "Empty screen state (Empty State): icon disc, title, text, up to two full-width buttons.",
+   "b": [],
+   "p": [
+    [
+     "icon",
+     ""
+    ],
+    [
+     "title",
+     ""
+    ],
+    [
+     "children",
+     ""
+    ],
+    [
+     "primaryAction {label,onClick}",
+     ""
+    ],
+    [
+     "secondaryAction",
+     ""
+    ]
+   ],
+   "f": "Content 3700:1210",
+   "id": "3700:1210",
+   "h": 330,
+   "code": "return h('div',{style:{maxWidth:390,paddingTop:16}},h(M.EmptyState,{title:'ტრანზაქციები ცარიელია',primaryAction:{label:'გადარიცხვა'},secondaryAction:{label:'შევსება'}},'პირველი ტრანზაქციის შემდეგ აქ გამოჩნდება'));"
+  },
+  {
+   "n": "Disclaimer",
+   "g": "Feedback",
+   "s": "Info box with a bold title (Disclamer_Box) on Background/Main.",
+   "b": [],
+   "p": [
+    [
+     "title",
+     ""
+    ],
+    [
+     "children",
+     ""
+    ]
+   ],
+   "f": "Content 4922:1595",
+   "id": "4922:1595",
+   "h": 120,
+   "code": "return h('div',{className:'col'},h(M.Disclaimer,{title:'საიდან'},'აირჩიეთ ანგარიში, საიდანაც გსურთ თანხის ჩამოჭრა'));"
+  },
+  {
+   "n": "NavigationBar",
+   "g": "Navigation",
+   "s": "App headers: home (avatar + greeting), large title, transfer (back + recipient), and page with step counter and progress.",
+   "b": [
+    "All are 390 wide with 24px side padding. Actions are secondary circle buttons (48px in home/large/page, 40px in the transfer bar). The default bar has a 1px Alpha/50 bottom hairline; the page bar ends in a 3px Positive/500 progress bar."
+   ],
+   "p": [
+    [
+     "variant",
+     "`home | large | default | page`"
+    ],
+    [
+     "title",
+     ""
+    ],
+    [
+     "subtitle",
+     ""
+    ],
+    [
+     "name",
+     ""
+    ],
+    [
+     "greeting",
+     ""
+    ],
+    [
+     "avatar",
+     ""
+    ],
+    [
+     "media",
+     ""
+    ],
+    [
+     "actions [{icon,label,onClick}]",
+     ""
+    ],
+    [
+     "step",
+     ""
+    ],
+    [
+     "steps",
+     ""
+    ],
+    [
+     "onBack",
+     ""
+    ]
+   ],
+   "f": "Navigation Bars 50:1186, 50:445, 50:1290, 55:384",
+   "id": "50:1290",
+   "h": 420,
+   "code": "return h('div',{className:'col',style:{maxWidth:390,padding:0,gap:8}},h(M.NavigationBar,{variant:'home',name:'Username',greeting:'Welcome',actions:[{icon:'notification',label:'Notifications'},{icon:'more',label:'Menu'}]}),h(M.NavigationBar,{variant:'large',title:'ბარათები',subtitle:'Additonal Text',actions:[{icon:'search',label:'Search'},{icon:'add',label:'Add'}]}),h(M.NavigationBar,{title:'Terry Vetrovs',subtitle:'Transfer to',media:h(M.ListSlot,{type:'logo'}),actions:[{icon:'star',label:'Favourite'},{icon:'more',label:'More'}]}),h(M.NavigationBar,{variant:'page',title:'Page Title',step:2,steps:4,actions:[{icon:'close',label:'Close'}]}));"
+  },
+  {
+   "n": "TabBar",
+   "g": "Navigation",
+   "s": "Bottom tab bar with 4–5 items (Tabbar, Tabbar_Base).",
+   "b": [
+    "Background/Additional with a top Alpha/50 hairline; 20px icon over a 10px medium label; active item in Primary/500, inactive Grayscale/600."
+   ],
+   "p": [
+    [
+     "items [{icon,label,id}]",
+     ""
+    ],
+    [
+     "value",
+     ""
+    ],
+    [
+     "onChange",
+     ""
+    ]
+   ],
+   "f": "Tabbar 58:422",
+   "id": "58:422",
+   "h": 90,
+   "code": "var s=React.useState(0);return h('div',{style:{maxWidth:390}},h(M.TabBar,{value:s[0],onChange:s[1],items:[{icon:'home',label:'მთავარი'},{icon:'transfer',label:'გადარიცხვები'},{icon:'card',label:'პროდუქტები'},{icon:'clock',label:'ისტორია'},{icon:'more',label:'მეტი'}]}));"
+  },
+  {
+   "n": "ListItem",
+   "g": "Lists & data",
+   "s": "The 53px list row (List, List_Item, Chat_List): slot, title + description, trailing element, inset hairline.",
+   "b": [
+    "Row padding 24px sides, 12px between slot and text; title 14px Grayscale/900, description 12px Alpha/400; divider 1px Alpha/50 inset 24px (flush on the last row)."
+   ],
+   "p": [
+    [
+     "title",
+     ""
+    ],
+    [
+     "description",
+     ""
+    ],
+    [
+     "overline",
+     ""
+    ],
+    [
+     "start",
+     ""
+    ],
+    [
+     "end",
+     ""
+    ],
+    [
+     "amount",
+     ""
+    ],
+    [
+     "amountTone",
+     ""
+    ],
+    [
+     "badge",
+     ""
+    ],
+    [
+     "divider",
+     ""
+    ],
+    [
+     "inset",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 64:1388, 78:1446, 4111:1399",
+   "id": "64:1388",
+   "h": 140,
+   "code": "return h('div',{style:{maxWidth:390,background:'var(--bg-additional)',paddingTop:12}},h(M.ListItem,{title:'Label',description:'Description',start:h(M.ListSlot,{type:'label',label:'12'}),end:h(M.Icon,{name:'chevron-right',size:20})}),h(M.ListItem,{overline:'Title',title:'Content',end:h(M.Icon,{name:'copy',size:20})}));"
+  },
+  {
+   "n": "ListSlot",
+   "g": "Lists & data",
+   "s": "The 40/48px leading circle of list rows (List_slot): icon, logo, avatar, image, label, flag.",
+   "b": [
+    "Icon slots sit on Secondary/50 with a 1px Alpha/100 ring; logos and images on Background/Additional; label slots show a red count. Transactions wrap the slot in a Background/Main disc."
+   ],
+   "p": [
+    [
+     "type",
+     "`icon | logo | image | avatar | label | bigger-icon`"
+    ],
+    [
+     "icon",
+     ""
+    ],
+    [
+     "src",
+     ""
+    ],
+    [
+     "name",
+     ""
+    ],
+    [
+     "label",
+     ""
+    ],
+    [
+     "size",
+     ""
+    ],
+    [
+     "tone",
+     "`secondary | neutral`"
+    ]
+   ],
+   "f": "Content 62:1291",
+   "id": "62:1291",
+   "h": 80,
+   "code": "return h('div',{className:'row'},h(M.ListSlot,{type:'icon',icon:'transfer'}),h(M.ListSlot,{type:'logo'}),h(M.ListSlot,{type:'avatar',name:'Ana Beridze'}),h(M.ListSlot,{type:'label',label:'12'}),h(M.ListSlot,{type:'icon',icon:'card',size:48,tone:'neutral'}));"
+  },
+  {
+   "n": "Avatar",
+   "g": "Lists & data",
+   "s": "Round avatar (Avatar, 32px master, used at 40–64px) with a photo or initials.",
+   "b": [
+    "Photos from the file are not imported; without `src` it shows initials on Secondary/100, or a person icon."
+   ],
+   "p": [
+    [
+     "name",
+     ""
+    ],
+    [
+     "src",
+     ""
+    ],
+    [
+     "size (px)",
+     ""
+    ]
+   ],
+   "f": "Avatars 50:970",
+   "id": "50:970",
+   "h": 90,
+   "code": "return h('div',{className:'row'},h(M.Avatar,{name:'David Sarajishvili',size:64}),h(M.Avatar,{name:'Nino K',size:48}),h(M.Avatar,{size:40}),h(M.Avatar,{name:'Terry Vetrovs',size:32}));"
+  },
+  {
+   "n": "Transaction",
+   "g": "Lists & data",
+   "s": "Transaction history row (Transaction): outcome, income, blocked.",
+   "b": [
+    "Outcome amounts are Grayscale/900 with a minus; income Positive/600; blocked shows a small stroked badge instead of the meta line."
+   ],
+   "p": [
+    [
+     "type",
+     "`outcome | income | blocked`"
+    ],
+    [
+     "title",
+     ""
+    ],
+    [
+     "amount",
+     ""
+    ],
+    [
+     "currency",
+     ""
+    ],
+    [
+     "meta",
+     ""
+    ],
+    [
+     "icon",
+     ""
+    ],
+    [
+     "media",
+     ""
+    ],
+    [
+     "blockedLabel",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 64:1579",
+   "id": "64:1579",
+   "h": 200,
+   "code": "return h('div',{style:{maxWidth:390,background:'var(--bg-additional)',paddingTop:12,display:'flex',flexDirection:'column',gap:12}},h(M.Transaction,{title:'Transaction Title',amount:'45.00',meta:'13:35 • გადახდა'}),h(M.Transaction,{type:'income',title:'Transaction Title',amount:'45.00',meta:'13:35 • ჩარიცხვა'}),h(M.Transaction,{type:'blocked',title:'Transaction Title',amount:'45.00'}));"
+  },
+  {
+   "n": "Contact",
+   "g": "Lists & data",
+   "s": "Contact row (Contact) with avatar and a transfer action.",
+   "b": [],
+   "p": [
+    [
+     "name",
+     ""
+    ],
+    [
+     "description",
+     ""
+    ],
+    [
+     "avatar",
+     ""
+    ],
+    [
+     "onAction",
+     ""
+    ],
+    [
+     "actionIcon",
+     ""
+    ],
+    [
+     "actionLabel",
+     ""
+    ]
+   ],
+   "f": "Content 76:1445",
+   "id": "76:1445",
+   "h": 80,
+   "code": "return h('div',{style:{maxWidth:390,background:'var(--bg-additional)',paddingTop:12}},h(M.Contact,{name:'Ana Beridze',description:'+995 5XX XX XX XX',onAction:function(){}}));"
+  },
+  {
+   "n": "KeyValue",
+   "g": "Lists & data",
+   "s": "Label–value line used in receipts and schedules (List_Text).",
+   "b": [
+    "Label 14px Grayscale/700, value 14px medium Grayscale/900; a 1px Alpha/50 rule separates rows."
+   ],
+   "p": [
+    [
+     "label",
+     ""
+    ],
+    [
+     "value",
+     ""
+    ],
+    [
+     "divider",
+     ""
+    ]
+   ],
+   "f": "Content 980:2183",
+   "id": "980:2183",
+   "h": 110,
+   "code": "return h('div',{className:'col'},h(M.KeyValue,{label:'Title',value:'Title',divider:false}),h(M.KeyValue,{label:'საკომისიო',value:'0.00 ₾'}));"
+  },
+  {
+   "n": "Divider",
+   "g": "Lists & data",
+   "s": "Hairline divider, optionally with centred text (Divider).",
+   "b": [],
+   "p": [
+    [
+     "label",
+     ""
+    ]
+   ],
+   "f": "Content 3748:1311",
+   "id": "3748:1311",
+   "h": 70,
+   "code": "return h('div',{className:'col'},h(M.Divider,{label:'Or'}),h(M.Divider));"
+  },
+  {
+   "n": "CheckListItem",
+   "g": "Lists & data",
+   "s": "Benefit / requirement line with a small green disc (Check_list).",
+   "b": [],
+   "p": [
+    [
+     "title",
+     ""
+    ],
+    [
+     "description",
+     ""
+    ],
+    [
+     "icon",
+     ""
+    ]
+   ],
+   "f": "Content 134:3175",
+   "id": "134:3175",
+   "h": 80,
+   "code": "return h('div',{className:'row'},h(M.CheckListItem,{title:'Long Text here',description:'Description text here'}));"
+  },
+  {
+   "n": "Schedule",
+   "g": "Lists & data",
+   "s": "Collapsible payment-schedule card (Schedule) built from key–value rows.",
+   "b": [],
+   "p": [
+    [
+     "title",
+     ""
+    ],
+    [
+     "date",
+     ""
+    ],
+    [
+     "rows [[label, value]]",
+     ""
+    ],
+    [
+     "defaultOpen",
+     ""
+    ]
+   ],
+   "f": "Content 5539:2147",
+   "id": "5539:2147",
+   "h": 280,
+   "code": "return h('div',{className:'col'},h(M.Schedule,{title:'TItle',date:'15.12.2026',rows:[['ძირი','300.00 ₾'],['პროცენტი','42.00 ₾'],['საკომისიო','0.00 ₾'],['ჯამი','342.00 ₾']]}));"
+  },
+  {
+   "n": "SummaryTiles",
+   "g": "Lists & data",
+   "s": "Outgoing / incoming totals for history filters (Transaction_Filter).",
+   "b": [
+    "Primary/100 and Positive/100 tiles, radius 16; 10px medium label over 14px value."
+   ],
+   "p": [
+    [
+     "items [{label,value,tone",
+     "`primary | positive`}]"
+    ]
+   ],
+   "f": "Content 983:2486",
+   "id": "983:2486",
+   "h": 90,
+   "code": "return h('div',{className:'col'},h(M.SummaryTiles,{items:[{label:'გადარიცხვა',value:'94,000.00 ₾',tone:'primary'},{label:'ჩარიცხვა',value:'94,000.00 ₾',tone:'positive'}]}));"
+  },
+  {
+   "n": "AccountCard",
+   "g": "Banking blocks",
+   "s": "Account balance card (Card): name, status, balance, currency chips.",
+   "b": [
+    "Secondary/100 with a 1px Alpha/100 border, radius 16, 136px tall; balance 20px bold."
+   ],
+   "p": [
+    [
+     "name",
+     ""
+    ],
+    [
+     "starred",
+     ""
+    ],
+    [
+     "status",
+     ""
+    ],
+    [
+     "balance",
+     ""
+    ],
+    [
+     "currencies",
+     ""
+    ]
+   ],
+   "f": "Content 3704:2046",
+   "id": "3704:2046",
+   "h": 160,
+   "code": "return h('div',{className:'col'},h(M.AccountCard,{name:'სახელფასო',starred:true,balance:'16,600.00 ₾',status:h(M.CardStatus,{status:'blocked'},'დაბლოკილი'),currencies:['₾ 16,600','$ 0','€ 0']}));"
+  },
+  {
+   "n": "LoanCard",
+   "g": "Banking blocks",
+   "s": "Loan application card (Loan_list): accepted, in process, rejected.",
+   "b": [],
+   "p": [
+    [
+     "title",
+     ""
+    ],
+    [
+     "amount",
+     ""
+    ],
+    [
+     "date",
+     ""
+    ],
+    [
+     "status",
+     "`accepted | process | rejected`"
+    ],
+    [
+     "statusLabel",
+     ""
+    ],
+    [
+     "icon",
+     ""
+    ]
+   ],
+   "f": "Content 142:3607",
+   "id": "142:3607",
+   "h": 360,
+   "code": "return h('div',{className:'col'},h(M.LoanCard,{title:'სამომხმარებლო სესხი',amount:'5,000.00 ₾',date:'08 აგვ. 2023',status:'accepted',statusLabel:'დამტკიცებული'}),h(M.LoanCard,{title:'სესხი',amount:'2,000.00 ₾',date:'08 აგვ. 2023',status:'process',statusLabel:'განხილვაში'}),h(M.LoanCard,{title:'სესხი',amount:'900.00 ₾',date:'08 აგვ. 2023',status:'rejected',statusLabel:'უარყოფილი'}));"
+  },
+  {
+   "n": "CategoryCard",
+   "g": "Banking blocks",
+   "s": "Product category card (Categories_Horizontal, Categories_Vertical, Phone_service).",
+   "b": [
+    "Horizontal: Secondary/50, radius 16, 48px media, chevron, optional rate pills and a footnote. Vertical: 165 wide on Background/Secondary with a badge."
+   ],
+   "p": [
+    [
+     "vertical",
+     ""
+    ],
+    [
+     "icon",
+     ""
+    ],
+    [
+     "title",
+     ""
+    ],
+    [
+     "description",
+     ""
+    ],
+    [
+     "badge",
+     ""
+    ],
+    [
+     "rates",
+     ""
+    ],
+    [
+     "note",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 3796:1867, 990:2888, 985:2577",
+   "id": "3796:1867",
+   "h": 200,
+   "code": "return h('div',{className:'row'},h(M.CategoryCard,{icon:'card',title:'სამომხმარებლო',description:'ეფექტური 12.3%-დან',rates:['₾ 9.95%','$ 9.5%','€ 8%'],note:'ეფექტური - ₾9.95%-მდე'}),h(M.CategoryCard,{vertical:true,icon:'bank',badge:'New',title:'სათაური',description:'ეფექტური 12.3%-დან ლარში'}));"
+  },
+  {
+   "n": "Shortcut",
+   "g": "Banking blocks",
+   "s": "Home shortcut (Shortcut): 72px translucent disc with a white label, placed on the brand gradient header.",
+   "b": [
+    "Disc White/Alpha 4%, 24px icon, 12px medium white label; an optional 16px star badge on Notice/100."
+   ],
+   "p": [
+    [
+     "icon",
+     ""
+    ],
+    [
+     "label",
+     ""
+    ],
+    [
+     "starred",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 59:1758",
+   "id": "59:1758",
+   "h": 140,
+   "code": "return h('div',{className:'row',style:{background:'var(--gradient-4)'}},h(M.Shortcut,{icon:'transfer',label:'გადარიცხვა'}),h(M.Shortcut,{icon:'card',label:'ბარათები',starred:true}),h(M.Shortcut,{icon:'add',label:'Long Title'}));"
+  },
+  {
+   "n": "FavouriteItem",
+   "g": "Banking blocks",
+   "s": "Favourite payee tile (Favurite_Item): 64px avatar, name, due amount.",
+   "b": [
+    "Due amount in Negative/600, 12px."
+   ],
+   "p": [
+    [
+     "name",
+     ""
+    ],
+    [
+     "amount",
+     ""
+    ],
+    [
+     "avatar",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 971:1291",
+   "id": "971:1291",
+   "h": 140,
+   "code": "return h('div',{className:'row'},h(M.FavouriteItem,{name:'David Sarajishvili',amount:'-55.00 ₾'}),h(M.FavouriteItem,{name:'Telasi',amount:'-22.00 ₾'}));"
+  },
+  {
+   "n": "ContactVertical",
+   "g": "Banking blocks",
+   "s": "Vertical contact for horizontal carousels (Contact_List_Vertical): 56px avatar, name, bank.",
+   "b": [],
+   "p": [
+    [
+     "name",
+     ""
+    ],
+    [
+     "description",
+     ""
+    ],
+    [
+     "avatar",
+     ""
+    ],
+    [
+     "starred",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 81:1562",
+   "id": "81:1562",
+   "h": 130,
+   "code": "return h('div',{className:'row'},h(M.ContactVertical,{name:'Nino',description:'Credo'}),h(M.ContactVertical,{name:'Giorgi',description:'TBC',starred:true}));"
+  },
+  {
+   "n": "News",
+   "g": "Banking blocks",
+   "s": "Story-style news tile (News), 104×136, with an orange ring while unseen.",
+   "b": [
+    "The file uses a photo under a dark gradient; here the image is optional and falls back to gradient-2."
+   ],
+   "p": [
+    [
+     "title",
+     ""
+    ],
+    [
+     "image",
+     ""
+    ],
+    [
+     "badge",
+     ""
+    ],
+    [
+     "seen",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 59:2845",
+   "id": "59:2845",
+   "h": 160,
+   "code": "return h('div',{className:'row'},h(M.News,{title:'Title',badge:'New'}),h(M.News,{title:'Title',seen:true}));"
+  },
+  {
+   "n": "Template",
+   "g": "Banking blocks",
+   "s": "Saved payment template tile (Template) on the Background/Primary tint.",
+   "b": [],
+   "p": [
+    [
+     "title",
+     ""
+    ],
+    [
+     "amount",
+     ""
+    ],
+    [
+     "label (count) or icon",
+     ""
+    ],
+    [
+     "unread",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 99:2094",
+   "id": "99:2094",
+   "h": 150,
+   "code": "return h('div',{className:'row'},h(M.Template,{title:'Long title here',amount:'267.00₾',label:'12',unread:true}),h(M.Template,{title:'Internet',amount:'45.00₾'}));"
+  },
+  {
+   "n": "OperationItem",
+   "g": "Banking blocks",
+   "s": "Operation tile in a 3-column grid (Opertion_Item): 114×96 on Secondary/50.",
+   "b": [],
+   "p": [
+    [
+     "icon",
+     ""
+    ],
+    [
+     "label",
+     ""
+    ],
+    [
+     "badge",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 2785:3128",
+   "id": "2785:3128",
+   "h": 130,
+   "code": "return h('div',{className:'row'},h(M.OperationItem,{icon:'transfer',label:'Long Title goes here'}),h(M.OperationItem,{icon:'card',label:'ბარათის შეკვეთა',badge:'New'}));"
+  },
+  {
+   "n": "Widget",
+   "g": "Banking blocks",
+   "s": "Home widget card (Widget: Exchange, Orders, Contact, Locations, Personal banker, Loan calculator), 193×184.",
+   "b": [
+    "Background/Additional, radius 16, padding 24; a 12px medium Alpha/500 title over free content."
+   ],
+   "p": [
+    [
+     "title",
+     ""
+    ],
+    [
+     "children",
+     ""
+    ]
+   ],
+   "f": "Content 110:1802",
+   "id": "110:1802",
+   "h": 220,
+   "code": "return h('div',{className:'row'},h(M.Widget,{title:'მობილბანკის კურსები'},h(M.KeyValue,{label:'USD',value:'2.69',divider:false}),h(M.KeyValue,{label:'EUR',value:'2.91'}),h(M.KeyValue,{label:'GBP',value:'3.40'})));"
+  },
+  {
+   "n": "ImageUpload",
+   "g": "Banking blocks",
+   "s": "Upload target for documents and photos (Image Upload): default, loading, uploaded.",
+   "b": [
+    "Default: Background/Main with a Secondary/600 outline and a 14px bold Secondary/500 label (the outline is drawn dashed here). The uploaded look is inferred."
+   ],
+   "p": [
+    [
+     "state",
+     "`default | loading | uploaded`"
+    ],
+    [
+     "label",
+     ""
+    ],
+    [
+     "loadingLabel",
+     ""
+    ],
+    [
+     "fileName",
+     ""
+    ],
+    [
+     "onClick",
+     ""
+    ]
+   ],
+   "f": "Content 3704:3121",
+   "id": "3704:3121",
+   "h": 240,
+   "code": "return h('div',{className:'col'},h(M.ImageUpload,null),h(M.ImageUpload,{state:'loading'}),h(M.ImageUpload,{state:'uploaded',fileName:'passport.jpg'}));"
+  },
+  {
+   "n": "Icon",
+   "g": "Foundations",
+   "s": "Custom 24px icon set from the file (Iconography › New Icons, `Icon=*`). Fill icons drawn in `currentColor`: set CSS `color`. Default size 24; components use 20 (buttons, inputs) and 16/12 (badges).",
+   "b": [
+    "name: one of `Icon.names`; size: px (default 24); color: CSS colour; title: accessible label (otherwise decorative)."
+   ],
+   "p": [],
+   "f": "Foundations page of the MyCredo Design System file",
+   "id": "",
+   "h": 140,
+   "code": "return h('div', { className: 'row', style: { color: 'var(--gray-900)' } }, M.Icon.names.map(function (n) {\n      return h('div', { key: n, title: n, style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, width: 72, fontSize: 10, color: 'var(--alpha-500)' } }, h(M.Icon, { name: n, size: 24, color: 'var(--gray-900)' }), n);\n    }));"
+  }
+ ],
+ "colors": [
+  {
+   "n": "primary-50",
+   "v": {
+    "light": "#fff7f6",
+    "dark": "#260f0c"
+   },
+   "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+   "n": "primary-100",
+   "v": {
+    "light": "#ffefed",
+    "dark": "#3f1914"
+   },
+   "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+   "n": "primary-200",
+   "v": {
+    "light": "#fee0dc",
+    "dark": "#58221c"
+   },
+   "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+   "n": "primary-300",
+   "v": {
+    "light": "#fed0ca",
+    "dark": "#712c24"
+   },
+   "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+   "n": "primary-400",
+   "v": {
+    "light": "#fdb0a7",
+    "dark": "#a44034"
+   },
+   "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+   "n": "primary-500",
+   "v": "#fc6250",
+   "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+   "n": "primary-600",
+   "v": {
+    "light": "#e35848",
+    "dark": "#fc7262"
+   },
+   "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+   "n": "primary-700",
+   "v": {
+    "light": "#ca4e40",
+    "dark": "#fd8173"
+   },
+   "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+   "n": "primary-800",
+   "v": {
+    "light": "#973b30",
+    "dark": "#fda196"
+   },
+   "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+   "n": "primary-900",
+   "v": {
+    "light": "#652720",
+    "dark": "#fec0b9"
+   },
+   "u": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+   "n": "secondary-50",
+   "v": {
+    "light": "#f4f8f9",
+    "dark": "#06161d"
+   },
+   "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+   "n": "secondary-100",
+   "v": {
+    "light": "#e8f0f4",
+    "dark": "#09212c"
+   },
+   "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+   "n": "secondary-200",
+   "v": {
+    "light": "#d2e2e9",
+    "dark": "#0c2c3a"
+   },
+   "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+   "n": "secondary-300",
+   "v": {
+    "light": "#bbd3de",
+    "dark": "#0f3749"
+   },
+   "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+   "n": "secondary-400",
+   "v": {
+    "light": "#8eb6c8",
+    "dark": "#154d66"
+   },
+   "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+   "n": "secondary-500",
+   "v": "#1e6e91",
+   "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+   "n": "secondary-600",
+   "v": {
+    "light": "#1b6382",
+    "dark": "#357d9c"
+   },
+   "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+   "n": "secondary-700",
+   "v": {
+    "light": "#185874",
+    "dark": "#4b8ba7"
+   },
+   "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+   "n": "secondary-800",
+   "v": {
+    "light": "#124257",
+    "dark": "#78a8bd"
+   },
+   "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+   "n": "secondary-900",
+   "v": {
+    "light": "#0c2c3a",
+    "dark": "#a5c5d3"
+   },
+   "u": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+   "n": "bg-main",
+   "v": {
+    "light": "#f6f9fb",
+    "dark": "#030b0e"
+   },
+   "u": "Page background (app canvas) and empty input fill."
+  },
+  {
+   "n": "bg-additional",
+   "v": {
+    "light": "#ffffff",
+    "dark": "#051115"
+   },
+   "u": "Cards, sheets, tab bar and typing-state inputs."
+  },
+  {
+   "n": "bg-primary",
+   "v": "#fc62501a",
+   "u": "10% brand orange tint."
+  },
+  {
+   "n": "bg-secondary",
+   "v": "#1e6e911a",
+   "u": "10% brand blue tint: checked radio box, selected surfaces."
+  },
+  {
+   "n": "bg-positive",
+   "v": "#80cb7b1a",
+   "u": "Success badge / pill fill."
+  },
+  {
+   "n": "bg-informative",
+   "v": "#32ade61a",
+   "u": "Info badge fill."
+  },
+  {
+   "n": "bg-notice",
+   "v": "#ffb9001a",
+   "u": "Warning badge fill."
+  },
+  {
+   "n": "bg-negative",
+   "v": "#e53e331a",
+   "u": "Error input and badge fill."
+  },
+  {
+   "n": "gray-00",
+   "v": {
+    "light": "#ffffff",
+    "dark": "#000000"
+   },
+   "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."
+  },
+  {
+   "n": "gray-100",
+   "v": {
+    "light": "#e6e6e6",
+    "dark": "#333333"
+   },
+   "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."
+  },
+  {
+   "n": "gray-200",
+   "v": {
+    "light": "#cccccc",
+    "dark": "#4d4d4d"
+   },
+   "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."
+  },
+  {
+   "n": "gray-300",
+   "v": {
+    "light": "#b3b3b3",
+    "dark": "#666666"
+   },
+   "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."
+  },
+  {
+   "n": "gray-400",
+   "v": {
+    "light": "#999999",
+    "dark": "#808080"
+   },
+   "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."
+  },
+  {
+   "n": "gray-500",
+   "v": {
+    "light": "#808080",
+    "dark": "#999999"
+   },
+   "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."
+  },
+  {
+   "n": "gray-600",
+   "v": {
+    "light": "#666666",
+    "dark": "#b3b3b3"
+   },
+   "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."
+  },
+  {
+   "n": "gray-700",
+   "v": {
+    "light": "#4d4d4d",
+    "dark": "#cccccc"
+   },
+   "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."
+  },
+  {
+   "n": "gray-800",
+   "v": {
+    "light": "#333333",
+    "dark": "#e6e6e6"
+   },
+   "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."
+  },
+  {
+   "n": "gray-900",
+   "v": {
+    "light": "#000000",
+    "dark": "#ffffffe0"
+   },
+   "u": "Theme · Grayscale. Flips in dark mode: 900 is primary text (black / near-white), 00 is the inverse surface."
+  },
+  {
+   "n": "alpha-50",
+   "v": {
+    "light": "#0000000a",
+    "dark": "#ffffff0a"
+   },
+   "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+   "n": "alpha-100",
+   "v": {
+    "light": "#00000014",
+    "dark": "#ffffff14"
+   },
+   "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+   "n": "alpha-200",
+   "v": {
+    "light": "#00000029",
+    "dark": "#ffffff29"
+   },
+   "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+   "n": "alpha-300",
+   "v": {
+    "light": "#0000004d",
+    "dark": "#ffffff4d"
+   },
+   "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+   "n": "alpha-400",
+   "v": {
+    "light": "#00000066",
+    "dark": "#ffffff66"
+   },
+   "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+   "n": "alpha-500",
+   "v": {
+    "light": "#00000080",
+    "dark": "#ffffff80"
+   },
+   "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+   "n": "alpha-600",
+   "v": {
+    "light": "#00000099",
+    "dark": "#ffffff99"
+   },
+   "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+   "n": "alpha-700",
+   "v": {
+    "light": "#000000b2",
+    "dark": "#ffffffb2"
+   },
+   "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+   "n": "alpha-800",
+   "v": {
+    "light": "#000000cc",
+    "dark": "#ffffffcc"
+   },
+   "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+   "n": "alpha-900",
+   "v": {
+    "light": "#000000e5",
+    "dark": "#ffffffe5"
+   },
+   "u": "Theme · Alpha: black overlays in light, white overlays in dark. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+   "n": "white",
+   "v": "#ffffff",
+   "u": "Theme · Base/White. White/black base with alpha; inverts per mode for overlays."
+  },
+  {
+   "n": "white-a0",
+   "v": {
+    "light": "#ffffff00",
+    "dark": "#00000000"
+   },
+   "u": "Theme · Base/White/Alpha - 0%. White/black base with alpha; inverts per mode for overlays."
+  },
+  {
+   "n": "white-a4",
+   "v": {
+    "light": "#ffffff0a",
+    "dark": "#0000000a"
+   },
+   "u": "Theme · Base/White/Alpha - 4%. White/black base with alpha; inverts per mode for overlays."
+  },
+  {
+   "n": "white-a8",
+   "v": {
+    "light": "#ffffff14",
+    "dark": "#00000014"
+   },
+   "u": "Theme · Base/White/Alpha - 8%. White/black base with alpha; inverts per mode for overlays."
+  },
+  {
+   "n": "white-a64",
+   "v": {
+    "light": "#ffffffa3",
+    "dark": "#000000a3"
+   },
+   "u": "Theme · Base/White/Alpha - 64%. White/black base with alpha; inverts per mode for overlays."
+  },
+  {
+   "n": "white-a96",
+   "v": {
+    "light": "#fffffff5",
+    "dark": "#000000f5"
+   },
+   "u": "Theme · Base/White/Alpha - 96%. White/black base with alpha; inverts per mode for overlays."
+  },
+  {
+   "n": "black",
+   "v": "#000000",
+   "u": "Theme · Base/Black. White/black base with alpha; inverts per mode for overlays."
+  },
+  {
+   "n": "black-a4",
+   "v": {
+    "light": "#0000000a",
+    "dark": "#ffffff0a"
+   },
+   "u": "Theme · Base/Black/Alpha - 4%. White/black base with alpha; inverts per mode for overlays."
+  },
+  {
+   "n": "black-a8",
+   "v": {
+    "light": "#00000014",
+    "dark": "#ffffff14"
+   },
+   "u": "Theme · Base/Black/Alpha - 8%. White/black base with alpha; inverts per mode for overlays."
+  },
+  {
+   "n": "black-a64",
+   "v": {
+    "light": "#000000a3",
+    "dark": "#ffffffa3"
+   },
+   "u": "Theme · Base/Black/Alpha - 64%. White/black base with alpha; inverts per mode for overlays."
+  },
+  {
+   "n": "positive-50",
+   "v": {
+    "light": "#f9fcf8",
+    "dark": "#131e12"
+   },
+   "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+   "n": "positive-100",
+   "v": {
+    "light": "#f2faf2",
+    "dark": "#20331f"
+   },
+   "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+   "n": "positive-200",
+   "v": {
+    "light": "#f2faf2",
+    "dark": "#2d472b"
+   },
+   "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+   "n": "positive-300",
+   "v": {
+    "light": "#d9efd7",
+    "dark": "#3a5b37"
+   },
+   "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+   "n": "positive-400",
+   "v": {
+    "light": "#bfe5bd",
+    "dark": "#538450"
+   },
+   "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+   "n": "positive-500",
+   "v": "#80cb7b",
+   "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+   "n": "positive-600",
+   "v": {
+    "light": "#73b76f",
+    "dark": "#8dd088"
+   },
+   "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+   "n": "positive-700",
+   "v": {
+    "light": "#66a262",
+    "dark": "#99d595"
+   },
+   "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+   "n": "positive-800",
+   "v": {
+    "light": "#4d7a4a",
+    "dark": "#b3e0b0"
+   },
+   "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+   "n": "positive-900",
+   "v": {
+    "light": "#335131",
+    "dark": "#cceaca"
+   },
+   "u": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+   "n": "informative-50",
+   "v": {
+    "light": "#f5fbfe",
+    "dark": "#071a22"
+   },
+   "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+   "n": "informative-100",
+   "v": {
+    "light": "#eaf7fc",
+    "dark": "#0d2b3a"
+   },
+   "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+   "n": "informative-200",
+   "v": {
+    "light": "#d6effa",
+    "dark": "#123d51"
+   },
+   "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+   "n": "informative-300",
+   "v": {
+    "light": "#c1e6f7",
+    "dark": "#174e68"
+   },
+   "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+   "n": "informative-400",
+   "v": {
+    "light": "#98d6f3",
+    "dark": "#207095"
+   },
+   "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+   "n": "informative-500",
+   "v": "#32ade6",
+   "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+   "n": "informative-600",
+   "v": {
+    "light": "#2d9ccf",
+    "dark": "#47b5e8"
+   },
+   "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+   "n": "informative-700",
+   "v": {
+    "light": "#288ab8",
+    "dark": "#5bbdeb"
+   },
+   "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+   "n": "informative-800",
+   "v": {
+    "light": "#1e688a",
+    "dark": "#84cef0"
+   },
+   "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+   "n": "informative-900",
+   "v": {
+    "light": "#14455c",
+    "dark": "#addef5"
+   },
+   "u": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+   "n": "notice-50",
+   "v": {
+    "light": "#fffbf2",
+    "dark": "#261c00"
+   },
+   "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+   "n": "notice-100",
+   "v": {
+    "light": "#fff8e5",
+    "dark": "#402e00"
+   },
+   "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+   "n": "notice-200",
+   "v": {
+    "light": "#fff1cc",
+    "dark": "#594100"
+   },
+   "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+   "n": "notice-300",
+   "v": {
+    "light": "#ffeab2",
+    "dark": "#735300"
+   },
+   "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+   "n": "notice-400",
+   "v": {
+    "light": "#ffdc80",
+    "dark": "#a67800"
+   },
+   "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+   "n": "notice-500",
+   "v": "#ffb900",
+   "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+   "n": "notice-600",
+   "v": {
+    "light": "#e5a600",
+    "dark": "#ffc01a"
+   },
+   "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+   "n": "notice-700",
+   "v": {
+    "light": "#cc9400",
+    "dark": "#ffc733"
+   },
+   "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+   "n": "notice-800",
+   "v": {
+    "light": "#996f00",
+    "dark": "#ffd566"
+   },
+   "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+   "n": "notice-900",
+   "v": {
+    "light": "#664a00",
+    "dark": "#ffe399"
+   },
+   "u": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+   "n": "negative-50",
+   "v": {
+    "light": "#fff6f5",
+    "dark": "#260a09"
+   },
+   "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+   "n": "negative-100",
+   "v": {
+    "light": "#ffeceb",
+    "dark": "#40110e"
+   },
+   "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+   "n": "negative-200",
+   "v": {
+    "light": "#ffdad7",
+    "dark": "#591814"
+   },
+   "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+   "n": "negative-300",
+   "v": {
+    "light": "#ffc7c4",
+    "dark": "#731f1a"
+   },
+   "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+   "n": "negative-400",
+   "v": {
+    "light": "#ffa29c",
+    "dark": "#a62d25"
+   },
+   "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+   "n": "negative-500",
+   "v": "#ff4539",
+   "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+   "n": "negative-600",
+   "v": {
+    "light": "#e53e33",
+    "dark": "#ff584d"
+   },
+   "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+   "n": "negative-700",
+   "v": {
+    "light": "#cc372e",
+    "dark": "#ff6a61"
+   },
+   "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+   "n": "negative-800",
+   "v": {
+    "light": "#992922",
+    "dark": "#ff8f88"
+   },
+   "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+   "n": "negative-900",
+   "v": {
+    "light": "#661c17",
+    "dark": "#ffb5b0"
+   },
+   "u": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+   "n": "p-white-100",
+   "v": "#ffffff",
+   "u": "Primitive White/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-white-96",
+   "v": "#fffffff5",
+   "u": "Primitive White/96 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-white-80",
+   "v": "#ffffffcc",
+   "u": "Primitive White/80 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-white-64",
+   "v": "#ffffffa3",
+   "u": "Primitive White/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-white-48",
+   "v": "#ffffff7a",
+   "u": "Primitive White/48 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-white-32",
+   "v": "#ffffff52",
+   "u": "Primitive White/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-white-16",
+   "v": "#ffffff29",
+   "u": "Primitive White/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-white-08",
+   "v": "#ffffff14",
+   "u": "Primitive White/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-white-04",
+   "v": "#ffffff0a",
+   "u": "Primitive White/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-white-00",
+   "v": "#ffffff00",
+   "u": "Primitive White/00 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-black-100",
+   "v": "#000000",
+   "u": "Primitive Black/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-black-96",
+   "v": "#000000f5",
+   "u": "Primitive Black/96 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-black-80",
+   "v": "#000000cc",
+   "u": "Primitive Black/80 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-black-64",
+   "v": "#000000a3",
+   "u": "Primitive Black/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-black-48",
+   "v": "#0000007a",
+   "u": "Primitive Black/48 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-black-32",
+   "v": "#00000052",
+   "u": "Primitive Black/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-black-16",
+   "v": "#00000029",
+   "u": "Primitive Black/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-black-08",
+   "v": "#00000014",
+   "u": "Primitive Black/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-black-04",
+   "v": "#0000000a",
+   "u": "Primitive Black/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-black-00",
+   "v": "#00000000",
+   "u": "Primitive Black/00 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-50",
+   "v": "#fffbfa",
+   "u": "Primitive Orange/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-100",
+   "v": "#ffe9e6",
+   "u": "Primitive Orange/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-200",
+   "v": "#fed2cd",
+   "u": "Primitive Orange/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-300",
+   "v": "#feaea4",
+   "u": "Primitive Orange/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-400",
+   "v": "#fd8173",
+   "u": "Primitive Orange/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-500",
+   "v": "#fc6250",
+   "u": "Primitive Orange/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-600",
+   "v": "#d44511",
+   "u": "Primitive Orange/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-700",
+   "v": "#9d320b",
+   "u": "Primitive Orange/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-800",
+   "v": "#6e2308",
+   "u": "Primitive Orange/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-900",
+   "v": "#3e1404",
+   "u": "Primitive Orange/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-04",
+   "v": "#fc62500a",
+   "u": "Primitive Orange/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-08",
+   "v": "#fc625014",
+   "u": "Primitive Orange/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-16",
+   "v": "#fc625029",
+   "u": "Primitive Orange/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-32",
+   "v": "#fc625052",
+   "u": "Primitive Orange/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-orange-48",
+   "v": "#fc62507a",
+   "u": "Primitive Orange/48 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-50",
+   "v": "#f7fbfd",
+   "u": "Primitive Blue/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-100",
+   "v": "#e7f3f9",
+   "u": "Primitive Blue/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-200",
+   "v": "#b5dbed",
+   "u": "Primitive Blue/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-300",
+   "v": "#90c9e4",
+   "u": "Primitive Blue/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-400",
+   "v": "#67b5da",
+   "u": "Primitive Blue/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-500",
+   "v": "#469bc3",
+   "u": "Primitive Blue/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-600",
+   "v": "#2587b1",
+   "u": "Primitive Blue/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-700",
+   "v": "#1e6e91",
+   "u": "Primitive Blue/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-800",
+   "v": "#154d65",
+   "u": "Primitive Blue/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-900",
+   "v": "#0e3344",
+   "u": "Primitive Blue/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-04",
+   "v": "#469bc30a",
+   "u": "Primitive Blue/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-08",
+   "v": "#469bc314",
+   "u": "Primitive Blue/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-16",
+   "v": "#469bc329",
+   "u": "Primitive Blue/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-32",
+   "v": "#469bc352",
+   "u": "Primitive Blue/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-blue-64",
+   "v": "#469bc3a3",
+   "u": "Primitive Blue/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-50",
+   "v": "#f8fcf8",
+   "u": "Primitive Green/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-100",
+   "v": "#e3f3e2",
+   "u": "Primitive Green/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-200",
+   "v": "#bfe5bd",
+   "u": "Primitive Green/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-300",
+   "v": "#a3daa0",
+   "u": "Primitive Green/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-400",
+   "v": "#80cb7b",
+   "u": "Primitive Green/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-500",
+   "v": "#60bf5a",
+   "u": "Primitive Green/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-600",
+   "v": "#479442",
+   "u": "Primitive Green/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-700",
+   "v": "#31762d",
+   "u": "Primitive Green/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-800",
+   "v": "#255922",
+   "u": "Primitive Green/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-900",
+   "v": "#193b17",
+   "u": "Primitive Green/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-04",
+   "v": "#60bf5a0a",
+   "u": "Primitive Green/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-08",
+   "v": "#60bf5a14",
+   "u": "Primitive Green/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-16",
+   "v": "#60bf5a29",
+   "u": "Primitive Green/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-32",
+   "v": "#60bf5a52",
+   "u": "Primitive Green/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-green-64",
+   "v": "#60bf5aa3",
+   "u": "Primitive Green/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-50",
+   "v": "#fefcf5",
+   "u": "Primitive Yellow/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-100",
+   "v": "#fdf4d9",
+   "u": "Primitive Yellow/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-200",
+   "v": "#fae7ae",
+   "u": "Primitive Yellow/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-300",
+   "v": "#f7d87e",
+   "u": "Primitive Yellow/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-400",
+   "v": "#fac947",
+   "u": "Primitive Yellow/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-500",
+   "v": "#ffb900",
+   "u": "Primitive Yellow/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-600",
+   "v": "#c69106",
+   "u": "Primitive Yellow/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-700",
+   "v": "#9b7208",
+   "u": "Primitive Yellow/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-800",
+   "v": "#705206",
+   "u": "Primitive Yellow/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-900",
+   "v": "#493604",
+   "u": "Primitive Yellow/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-04",
+   "v": "#ffb9000a",
+   "u": "Primitive Yellow/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-08",
+   "v": "#ffb90014",
+   "u": "Primitive Yellow/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-16",
+   "v": "#ffb90029",
+   "u": "Primitive Yellow/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-32",
+   "v": "#ffb90052",
+   "u": "Primitive Yellow/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-yellow-64",
+   "v": "#ffb900a3",
+   "u": "Primitive Yellow/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-50",
+   "v": "#f6fbfe",
+   "u": "Primitive Cyan/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-100",
+   "v": "#daf0fb",
+   "u": "Primitive Cyan/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-200",
+   "v": "#b2e0f6",
+   "u": "Primitive Cyan/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-300",
+   "v": "#84cef0",
+   "u": "Primitive Cyan/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-400",
+   "v": "#60bfec",
+   "u": "Primitive Cyan/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-500",
+   "v": "#32ade6",
+   "u": "Primitive Cyan/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-600",
+   "v": "#1890c8",
+   "u": "Primitive Cyan/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-700",
+   "v": "#136f9b",
+   "u": "Primitive Cyan/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-800",
+   "v": "#0d4e6d",
+   "u": "Primitive Cyan/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-900",
+   "v": "#082e40",
+   "u": "Primitive Cyan/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-04",
+   "v": "#32ade60a",
+   "u": "Primitive Cyan/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-08",
+   "v": "#32ade614",
+   "u": "Primitive Cyan/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-16",
+   "v": "#32ade629",
+   "u": "Primitive Cyan/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-32",
+   "v": "#32ade652",
+   "u": "Primitive Cyan/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-cyan-63",
+   "v": "#32ade6a3",
+   "u": "Primitive Cyan/63 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-50",
+   "v": "#fff6f5",
+   "u": "Primitive Red/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-100",
+   "v": "#fed9d7",
+   "u": "Primitive Red/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-200",
+   "v": "#fdaaa5",
+   "u": "Primitive Red/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-300",
+   "v": "#fc7b73",
+   "u": "Primitive Red/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-400",
+   "v": "#fb483d",
+   "u": "Primitive Red/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-500",
+   "v": "#ee1e11",
+   "u": "Primitive Red/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-600",
+   "v": "#c8190e",
+   "u": "Primitive Red/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-700",
+   "v": "#98130b",
+   "u": "Primitive Red/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-800",
+   "v": "#720e08",
+   "u": "Primitive Red/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-900",
+   "v": "#470905",
+   "u": "Primitive Red/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-04",
+   "v": "#ee1e110a",
+   "u": "Primitive Red/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-08",
+   "v": "#ee1e1114",
+   "u": "Primitive Red/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-16",
+   "v": "#ee1e1129",
+   "u": "Primitive Red/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-32",
+   "v": "#ee1e1152",
+   "u": "Primitive Red/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-red-64",
+   "v": "#ee1e11a3",
+   "u": "Primitive Red/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-50",
+   "v": "#fcfcfd",
+   "u": "Primitive Grey/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-100",
+   "v": "#e5e6e7",
+   "u": "Primitive Grey/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-200",
+   "v": "#cbcccd",
+   "u": "Primitive Grey/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-300",
+   "v": "#b1b3b4",
+   "u": "Primitive Grey/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-400",
+   "v": "#979a9b",
+   "u": "Primitive Grey/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-500",
+   "v": "#7d8082",
+   "u": "Primitive Grey/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-600",
+   "v": "#646768",
+   "u": "Primitive Grey/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-700",
+   "v": "#4b4d4e",
+   "u": "Primitive Grey/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-800",
+   "v": "#323334",
+   "u": "Primitive Grey/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-900",
+   "v": "#1e1f1f",
+   "u": "Primitive Grey/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-04",
+   "v": "#7d80820a",
+   "u": "Primitive Grey/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-08",
+   "v": "#7d808214",
+   "u": "Primitive Grey/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-16",
+   "v": "#7d808229",
+   "u": "Primitive Grey/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-32",
+   "v": "#7d808252",
+   "u": "Primitive Grey/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-grey-64",
+   "v": "#7d8082a3",
+   "u": "Primitive Grey/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-redtransparent-2",
+   "v": "#ee1e110d",
+   "u": "Primitive Redtransparent/2 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-redtransparent-100",
+   "v": "#ee1e111a",
+   "u": "Primitive Redtransparent/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-redtransparent-200",
+   "v": "#ee1e1133",
+   "u": "Primitive Redtransparent/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-redtransparent-300",
+   "v": "#ee1e114d",
+   "u": "Primitive Redtransparent/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-redtransparent-400",
+   "v": "#ee1e1166",
+   "u": "Primitive Redtransparent/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-redtransparent-500",
+   "v": "#ee1e1180",
+   "u": "Primitive Redtransparent/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-redtransparent-600",
+   "v": "#ee1e1199",
+   "u": "Primitive Redtransparent/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-redtransparent-700",
+   "v": "#ee1e11b2",
+   "u": "Primitive Redtransparent/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-redtransparent-800",
+   "v": "#ee1e11cc",
+   "u": "Primitive Redtransparent/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+   "n": "p-redtransparent-900",
+   "v": "#ee1e11e5",
+   "u": "Primitive Redtransparent/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  }
+ ],
+ "type": [
+  {
+   "g": "Headline",
+   "fam": "sans",
+   "name": "headline-1",
+   "fontSize": "48px",
+   "lineHeight": "58px",
+   "fontWeight": 700,
+   "letterSpacing": "0",
+   "usage": "Headline/Headline1 — amount entry (0.00₾)."
+  },
+  {
+   "g": "Headline",
+   "fam": "sans",
+   "name": "headline-2",
+   "fontSize": "36px",
+   "lineHeight": "42px",
+   "fontWeight": 700,
+   "letterSpacing": "0"
+  },
+  {
+   "g": "Headline",
+   "fam": "sans",
+   "name": "headline-3",
+   "fontSize": "32px",
+   "lineHeight": "40px",
+   "fontWeight": 700,
+   "letterSpacing": "0"
+  },
+  {
+   "g": "Headline",
+   "fam": "sans",
+   "name": "headline-4",
+   "fontSize": "24px",
+   "lineHeight": "30px",
+   "fontWeight": 700,
+   "letterSpacing": "0",
+   "usage": "Screen titles (ავტორიზაცია)."
+  },
+  {
+   "g": "Headline",
+   "fam": "sans",
+   "name": "headline-5",
+   "fontSize": "20px",
+   "lineHeight": "24px",
+   "fontWeight": 700,
+   "letterSpacing": "0",
+   "usage": "Large navigation bar title, result titles."
+  },
+  {
+   "g": "Headline",
+   "fam": "sans",
+   "name": "headline-6",
+   "fontSize": "16px",
+   "lineHeight": "20px",
+   "fontWeight": 700,
+   "letterSpacing": "0",
+   "usage": "Username, contact names."
+  },
+  {
+   "g": "Subtitle",
+   "fam": "sans",
+   "name": "subtitle-1",
+   "fontSize": "16px",
+   "lineHeight": "20px",
+   "fontWeight": 500,
+   "letterSpacing": "0",
+   "usage": "Page navigation title, badge-feedback medium."
+  },
+  {
+   "g": "Subtitle",
+   "fam": "sans",
+   "name": "subtitle-2",
+   "fontSize": "14px",
+   "lineHeight": "20px",
+   "fontWeight": 500,
+   "letterSpacing": "0",
+   "usage": "Badge large label, amounts in lists."
+  },
+  {
+   "g": "Subtitle",
+   "fam": "sans",
+   "name": "subtitle-3",
+   "fontSize": "12px",
+   "lineHeight": "16px",
+   "fontWeight": 500,
+   "letterSpacing": "0",
+   "usage": "Floating input label, small badge."
+  },
+  {
+   "g": "Subtitle",
+   "fam": "sans",
+   "name": "subtitle-4",
+   "fontSize": "10px",
+   "lineHeight": "14px",
+   "fontWeight": 500,
+   "letterSpacing": "0",
+   "usage": "Tab bar label."
+  },
+  {
+   "g": "Body",
+   "fam": "sans",
+   "name": "body-1",
+   "fontSize": "16px",
+   "lineHeight": "20px",
+   "fontWeight": 400,
+   "letterSpacing": "0.02em",
+   "usage": "Body/Body1 — input value and placeholder. Body1 - Underline adds text-decoration: underline."
+  },
+  {
+   "g": "Body",
+   "fam": "sans",
+   "name": "body-2",
+   "fontSize": "14px",
+   "lineHeight": "20px",
+   "fontWeight": 400,
+   "letterSpacing": "0.02em",
+   "usage": "Body/Body2 — list titles, checkbox labels, inline feedback. \"Body 2 - Underline\" is 14/18 underlined."
+  },
+  {
+   "g": "Body",
+   "fam": "sans",
+   "name": "body-3",
+   "fontSize": "12px",
+   "lineHeight": "16px",
+   "fontWeight": 400,
+   "letterSpacing": "0.02em",
+   "usage": "Body/Body3 — helper text, descriptions, timestamps. Underline variant exists."
+  },
+  {
+   "g": "Body",
+   "fam": "sans",
+   "name": "body-4",
+   "fontSize": "10px",
+   "lineHeight": "16px",
+   "fontWeight": 400,
+   "letterSpacing": "0.02em",
+   "usage": "Body/Body4 — set in Inter in the file. Underline variant exists.",
+   "family": "inter"
+  },
+  {
+   "g": "Button",
+   "fam": "sans",
+   "name": "button-1",
+   "fontSize": "16px",
+   "lineHeight": "20px",
+   "fontWeight": 700,
+   "letterSpacing": "0",
+   "usage": "Button/Button 1 — large & medium buttons. \"Button 1 - CAPS\" = same, text-transform: uppercase."
+  },
+  {
+   "g": "Button",
+   "fam": "sans",
+   "name": "button-2",
+   "fontSize": "14px",
+   "lineHeight": "18px",
+   "fontWeight": 700,
+   "letterSpacing": "0",
+   "usage": "Button/Button 2 — small buttons. \"Button 2 - CAPS\" = uppercase."
+  },
+  {
+   "g": "Overline",
+   "fam": "sans",
+   "name": "overline-1",
+   "fontSize": "14px",
+   "lineHeight": "16px",
+   "fontWeight": 500,
+   "letterSpacing": "0",
+   "usage": "Overline/Overline1 — uppercase section labels."
+  },
+  {
+   "g": "Overline",
+   "fam": "sans",
+   "name": "overline-2",
+   "fontSize": "12px",
+   "lineHeight": "16px",
+   "fontWeight": 500,
+   "letterSpacing": "0",
+   "usage": "Uppercase."
+  },
+  {
+   "g": "Overline",
+   "fam": "sans",
+   "name": "overline-3",
+   "fontSize": "10px",
+   "lineHeight": "14px",
+   "fontWeight": 500,
+   "letterSpacing": "0",
+   "usage": "Uppercase."
+  }
+ ],
+ "space": [
+  {
+   "name": "space-2",
+   "value": "2px",
+   "usage": "Digits/Spacing/2. "
+  },
+  {
+   "name": "space-4",
+   "value": "4px",
+   "usage": "Digits/Spacing/4. Label↔value gap inside inputs."
+  },
+  {
+   "name": "space-8",
+   "value": "8px",
+   "usage": "Digits/Spacing/8. Icon↔label gap, badge padding."
+  },
+  {
+   "name": "space-12",
+   "value": "12px",
+   "usage": "Digits/Spacing/12. List row gap (avatar↔text)."
+  },
+  {
+   "name": "space-16",
+   "value": "16px",
+   "usage": "Digits/Spacing/16. Default gap between buttons/controls; card padding."
+  },
+  {
+   "name": "space-20",
+   "value": "20px",
+   "usage": "Digits/Spacing/20. "
+  },
+  {
+   "name": "space-24",
+   "value": "24px",
+   "usage": "Digits/Spacing/24. Screen side margin (390 frame → 342 content)."
+  },
+  {
+   "name": "space-28",
+   "value": "28px",
+   "usage": "Digits/Spacing/28. "
+  },
+  {
+   "name": "space-32",
+   "value": "32px",
+   "usage": "Digits/Spacing/32. "
+  },
+  {
+   "name": "space-36",
+   "value": "36px",
+   "usage": "Digits/Spacing/36. "
+  },
+  {
+   "name": "space-40",
+   "value": "40px",
+   "usage": "Digits/Spacing/40. "
+  },
+  {
+   "name": "space-44",
+   "value": "44px",
+   "usage": "Digits/Spacing/44. "
+  },
+  {
+   "name": "space-48",
+   "value": "48px",
+   "usage": "Digits/Spacing/48. "
+  },
+  {
+   "name": "space-52",
+   "value": "52px",
+   "usage": "Digits/Spacing/52. "
+  },
+  {
+   "name": "space-56",
+   "value": "56px",
+   "usage": "Digits/Spacing/56. "
+  },
+  {
+   "name": "space-60",
+   "value": "60px",
+   "usage": "Digits/Spacing/60. "
+  },
+  {
+   "name": "space-64",
+   "value": "64px",
+   "usage": "Digits/Spacing/64. "
+  }
+ ],
+ "radius": [
+  {
+   "name": "radius-xs",
+   "value": "4px",
+   "usage": "Digits/Radius/xs."
+  },
+  {
+   "name": "radius-sm",
+   "value": "8px",
+   "usage": "Digits/Radius/sm."
+  },
+  {
+   "name": "radius-md",
+   "value": "12px",
+   "usage": "Digits/Radius/md."
+  },
+  {
+   "name": "radius-lg",
+   "value": "16px",
+   "usage": "Digits/Radius/lg — inputs, OTP cells, radio boxes, inline feedback, cards."
+  },
+  {
+   "name": "radius-xl",
+   "value": "24px",
+   "usage": "Digits/Radius/xl — sheets, large cards."
+  },
+  {
+   "name": "radius-button",
+   "value": "32px",
+   "usage": "Buttons and badges use a 32px corner in the file (fully rounded at 56/48/40px heights). Not a variable in Figma."
+  },
+  {
+   "name": "radius-control",
+   "value": "6px",
+   "usage": "Checkbox box corner (literal in the file)."
+  },
+  {
+   "name": "radius-full",
+   "value": "999px",
+   "usage": "Switch, radio, tab group, avatars."
+  }
+ ],
+ "shadow": [
+  {
+   "name": "shadow-xs",
+   "value": "0px 1px 4px 0px rgba(0, 0, 0, 0.08), 0px 1px 0px 0px rgba(0, 0, 0, 0.04)",
+   "usage": "Shadow/XS (Shadow/S is identical in the file)."
+  },
+  {
+   "name": "shadow-m",
+   "value": "0px 6px 12px 0px rgba(0, 0, 0, 0.08)",
+   "usage": "Shadow/M — also carries a 32px background blur in Figma (backdrop-filter: blur(32px))."
+  },
+  {
+   "name": "shadow-l",
+   "value": "0px 8px 24px 0px rgba(0, 0, 0, 0.08)",
+   "usage": "Shadow/L — raised cards, sheets."
+  },
+  {
+   "name": "shadow-xl",
+   "value": "0px 12px 36px 0px rgba(0, 0, 0, 0.08)",
+   "usage": "Shadow/XL — modals."
+  },
+  {
+   "name": "shadow-dropdown",
+   "value": "0px 8px 12px 0px rgba(0, 0, 0, 0.16), 0px 0px 4px 0px rgba(0, 0, 0, 0.08), 0px 1px 0px 0px rgba(0, 0, 0, 0.08), 0px 0px 0px 1px rgba(0, 0, 0, 0.1)",
+   "usage": "Dropdown — menus and popovers."
+  },
+  {
+   "name": "shadow-focus",
+   "value": "0px 0px 0px 3px #b4dfff",
+   "usage": "Focus — 3px focus ring."
+  }
+ ],
+ "grad": [
+  {
+   "name": "gradient-1",
+   "value": "linear-gradient(223deg, #1e6e91 -142%, #fc6250 108%)",
+   "usage": "Gradient/1 — the brand blue→orange gradient. Primary button default fill (and primary circle button)."
+  },
+  {
+   "name": "gradient-5",
+   "value": "linear-gradient(59deg, #1e6e91 -25%, #fc6250 82%)",
+   "usage": "Gradient/5 — primary button hover."
+  },
+  {
+   "name": "gradient-4",
+   "value": "linear-gradient(190deg, #1e6e91 -139%, #fc6250 216%)",
+   "usage": "Gradient/4 = cardbg2 — brand gradient for cards and banners."
+  },
+  {
+   "name": "gradient-2",
+   "value": "linear-gradient(135deg, #293d4d -8%, #171c1e 55%, #41231d 134%)",
+   "usage": "Gradient/2 = cardbg1 — dark premium card (navy → near-black → brown)."
+  },
+  {
+   "name": "gradient-3",
+   "value": "linear-gradient(193deg, #72b6d6 -47%, #ceb08e 114%)",
+   "usage": "Gradient/3 — light blue → sand."
+  },
+  {
+   "name": "gradient-card-3",
+   "value": "linear-gradient(193deg, #72b6d6 -47%, #997e7e 114%)",
+   "usage": "Cardbg3 — light blue → dusty rose card."
+  }
+ ],
+ "gradNote": "Figma paint styles (Gradient/*, cardbg*). Dark variants of cardbg add a black overlay (cardbg1 30%, cardbg2 30%, cardbg3 20%); light cardbg1 adds 10% white. Primary button press = gradient-1 + 30% black.",
+ "figma": "https://www.figma.com/design/KSpgw3lkwI4IWydslkGfiG/MyCredo-Design-System?node-id=20-5648"
+}
